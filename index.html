@@ -219,7 +219,7 @@
       </svg>
 
       <!-- डाव्या बाजूचा शुभ स्वस्तिक व कलश अलंकार -->
-      <div class="my-auto flex flex-col items-end pr-6 sm:pr-14 opacity-85">
+      <div class="my-auto flex flex-col items-center pr-6 sm:pr-14 opacity-85">
         <div class="text-right">
           <p class="font-display text-antique-light text-xs sm:text-base tracking-wide mb-1">॥ श्री गणेशाय नमः ॥</p>
           <p class="font-display text-antique text-lg sm:text-3xl font-bold">शुभविवाह</p>
@@ -243,7 +243,7 @@
       </svg>
 
       <!-- उजव्या बाजूचा शुभ संदेश -->
-      <div class="my-auto flex flex-col items-start pl-6 sm:pl-14 opacity-85">
+      <div class="my-auto flex flex-col items-center pl-6 sm:pl-14 opacity-85">
         <div class="text-left">
           <p class="font-display text-antique-light text-xs sm:text-base tracking-wide mb-1">॥ श्री तुळजाभवानी प्रसन्न ॥</p>
           <p class="font-display text-antique text-lg sm:text-3xl font-bold">निमंत्रण</p>
@@ -458,14 +458,40 @@
         </div>
 
         <!-- शाही AI-शैलीतील भारतीय विवाह चित्रकला पॅनेल (Generative Royal Hindu Wedding Artwork) -->
-        <div class="max-w-3xl mx-auto mb-7 rounded-3xl overflow-hidden border-2 border-antique/70 shadow-gold relative bg-crimson-dark">
+        <!-- <div class="max-w-3xl mx-auto mb-7 rounded-3xl overflow-hidden border-2 border-antique/70 shadow-gold relative bg-crimson-dark">
           <canvas id="royal-artwork-canvas" class="w-full h-56 sm:h-72 block"></canvas>
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-crimson-dark/95 via-crimson-dark/60 to-transparent py-3 px-4 flex items-center justify-center gap-3">
             <span class="font-display text-xs sm:text-sm font-bold text-antique-light tracking-wide">
               सस्नेह निमंत्रण • आनकर व ठाकूर (रघुवंशी) परिवार शुभविवाह सोहळा
             </span>
           </div>
+        </div> -->
+
+
+        <!-- Hand-in-hand wedding background image -->
+        <div class="max-w-3xl mx-auto mb-7 rounded-3xl overflow-hidden border-2 border-antique/70 shadow-gold relative bg-crimson-dark">
+
+          <img
+            id="bgImage"
+            src="assets/images/hand-in-hand.jpeg"
+            alt="Hand in hand wedding background"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+
+          <!-- Dark overlay for text visibility -->
+          <div class="absolute inset-0 bg-crimson-dark/30"></div>
+
+          <!-- Wedding artwork caption -->
+          <div class="relative z-10 w-full h-56 sm:h-72 flex items-end justify-center">
+            <div class="w-full bg-gradient-to-t from-crimson-dark/95 via-crimson-dark/60 to-transparent py-4 px-4 flex items-center justify-center">
+              <span class="font-display text-xs sm:text-sm font-bold text-antique-light tracking-wide text-center">
+                सस्नेह निमंत्रण • आनकर व ठाकूर (रघुवंशी) परिवार शुभविवाह सोहळा
+              </span>
+            </div>
+          </div>
+
         </div>
+
 
         <!-- पारंपारिक निमंत्रण मजकूर -->
         <p class="font-serif text-base sm:text-xl text-charcoal/95 max-w-3xl mx-auto leading-relaxed mb-7">
