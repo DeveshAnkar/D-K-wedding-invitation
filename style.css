@@ -1,72 +1,769 @@
- 
+/* ========================================
+   DEVESH & KETAKI WEDDING INVITATION
+   Traditional Indian Hindu Wedding Theme
+   Modern Libraries: Font Awesome, Google Fonts, AOS
+   ======================================== */
+
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary-maroon: #7B1F3B;
+  --primary-gold: #D4AF37;
+  --primary-saffron: #FF9933;
+  --deep-red: #A51D2D;
+  --cream: #FFFDF0;
+  --dark-bg: #1A050B;
+  --card-bg: rgba(255, 253, 240, 0.06);
+  --text-light: #F9E5B5;
+  --text-dark: #4B0714;
+  --accent-green: #1A936F;
+  --border-gold: rgba(212, 175, 55, 0.35);
+  --glass-bg: rgba(255, 253, 240, 0.04);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  background: var(--deep-red);
+  color: var(--text-light);
+  font-family: "Noto Serif Devanagari", serif;
+  overflow-x: hidden;
+}
 
+/* ===== Countdown Bar (sticky top) ===== */
+.countdown-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-maroon), var(--deep-red));
+  color: var(--cream);
+  z-index: 1100;
+  padding: 10px 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  border-bottom: 3px solid var(--primary-gold);
+  font-family: "Playfair Display", serif;
+}
+
+.countdown-inner {
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.countdown-label {
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--primary-gold);
+  opacity: 0.9;
+}
+
+.countdown {
   display: flex;
   justify-content: center;
-  align-items: center;
-
-  background: #4b0714;
-  color: #f9e5b5;
-
-  font-family: "Noto Serif Devanagari",
-               serif;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.invitation {
-  width: 100%;
-  max-width: 430px;
-  min-height: 100vh;
-
-  background: linear-gradient(
-    145deg,
-    #6b1023,
-    #30040c
-  );
-
-  text-align: center;
-  padding: 30px 20px;
-}
-
-.page {
-  display: none;
-  min-height: 80vh;
-
-  animation: fadeIn 1s ease;
-}
-
-.page.active {
+.c-unit {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  background: rgba(0,0,0,0.3);
+  padding: 7px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border-gold);
+  min-width: 48px;
 }
 
-button {
-  background: #d6a64f;
-  color: #4b0714;
-
-  border: none;
-  border-radius: 30px;
-
-  padding: 14px 28px;
+.c-value {
   font-size: 16px;
+  font-weight: 700;
+  color: var(--primary-gold);
+  line-height: 1;
+}
+
+.c-tag {
+  font-size: 8.5px;
+  margin-top: 2px;
+  color: #d4c8a8;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Invitation Container ===== */
+.invitation {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 100px 20px 60px;
+  min-height: 100vh;
+  position: relative;
+}
+
+.section {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Section Title ===== */
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  color: var(--cream);
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.section-title + .divider-marigold {
+  margin-top: 0;
+}
+
+/* ===== Ganapati Section ===== */
+.ganapati-wrapper {
+  text-align: center;
+  max-width: 360px;
+}
+
+.ganapati-photo-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  border: 4px solid var(--primary-gold);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+  overflow: hidden;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ganapati-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ganapati-fallback {
+  display: none;
+  font-size: 72px;
+  color: var(--primary-gold);
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.shlok-box {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(4px);
+}
+
+.shlok {
+  font-size: 18px;
+  color: var(--primary-gold);
+  margin-bottom: 8px;
+  font-family: "Noto Serif Devanagari", serif;
+}
+
+.shlok-two {
+  font-size: 15px;
+  color: #d4c8a8;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* ===== Marigold Divider ===== */
+.divider-marigold {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 30px 0;
+  font-size: 24px;
+}
+
+.divider-marigold span {
+  animation: floatMarigold 3s ease-in-out infinite;
+}
+
+.divider-marigold span:nth-child(2) { animation-delay: 0.6s; }
+
+@keyframes floatMarigold {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ===== Scroll Button ===== */
+.scroll-btn {
+  margin-top: 10px;
+  padding: 14px 32px;
+  font-size: 17px;
+  font-family: "Noto Serif Devanagari", serif;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 50px;
+  border: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-btn.primary-btn {
+  background: linear-gradient(135deg, var(--primary-gold), #C5A02E);
+  color: var(--text-dark);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.scroll-btn.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.6);
+  filter: brightness(1.1);
+}
+
+.scroll-btn i {
+  margin-left: 8px;
+  transition: transform 0.2s ease;
+}
+
+.scroll-btn:hover i {
+  transform: translateX(4px);
+}
+
+/* ===== Couple Section ===== */
+.couple-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 380px;
+  margin: 30px 0;
+}
+
+@media (min-width: 480px) {
+  .couple-row {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.person-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-gold);
+  border-radius: 18px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.person-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-gold);
+  background: rgba(255, 253, 240, 0.14);
+}
+
+.person-icon {
+  font-size: 48px;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.person-card h3 {
+  font-size: 19px;
+  color: var(--cream);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.person-parents {
+  font-size: 13.5px;
+  color: #d4c8a8;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.person-grandparents {
+  font-size: 12.5px;
+  color: #b9ae96;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.person-address {
+  font-size: 12.5px;
+  color: #a8a090;
+  margin-bottom: 0;
+}
+
+.mangalsutra-divider {
+  color: var(--primary-gold);
+  font-size: 26px;
+  align-self: center;
+  animation: pulseGold 2s ease-in-out infinite;
+  display: none; /* hidden in mobile row, shown in desktop */
+}
+
+@media (min-width: 480px) {
+  .mangalsutra-divider {
+    display: block;
+    margin: 0 12px;
+  }
+}
+
+@keyframes pulseGold {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ===== Muhurta Section ===== */
+.muhurta-card {
+  width: 100%;
+  max-width: 340px;
+}
+
+.muhurta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  transition: all 0.3s ease;
+}
+
+.muhurta-row:hover {
+  border-color: var(--primary-gold);
+  background: rgba(255, 253, 240, 0.14);
+}
+
+.muhurta-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  color: var(--primary-gold);
+}
+
+.muhurta-row strong {
+  color: var(--cream);
+  display: block;
+  font-size: 14px;
+}
+
+.muhurta-row span {
+  color: #d4c8a8;
+  font-size: 14px;
+}
+
+/* ===== Venue & Maps Section ===== */
+.venue-section {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  margin: 30px 0;
+}
+
+.map-thumbnail-container {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+}
+
+.map-link {
+  display: block;
+  text-decoration: none;
+  width: 100%;
+}
+
+.map-thumbnail {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 2px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 30px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
   cursor: pointer;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+.map-thumbnail::before {
+  content: "";
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    rgba(212,175,55,0.03) 20px,
+    rgba(212,175,55,0.03) 40px
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.map-thumbnail:hover::before {
+  opacity: 1;
+}
+
+.map-thumbnail:hover {
+  border-color: var(--primary-gold);
+  transform: scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+
+.map-pin {
+  font-size: 48px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.map-globe {
+  font-size: 32px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.map-label {
+  display: block;
+  font-size: 16px;
+  color: var(--cream);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.map-sub {
+  display: block;
+  font-size: 13px;
+  color: #d4c8a8;
+  margin-bottom: 8px;
+}
+
+.map-hint {
+  display: block;
+  font-size: 12px;
+  color: var(--primary-gold);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.venue-address-card {
+  text-align: center;
+  padding: 22px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  width: 100%;
+}
+
+.venue-address-card h3 {
+  color: var(--cream);
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.venue-address-card p {
+  color: #d4c8a8;
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.parking-note {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--primary-gold);
+  margin-top: 8px;
+}
+
+/* ===== QR Code Space ===== */
+.qr-space {
+  text-align: center;
+  width: 100%;
+  max-width: 300px;
+}
+
+.qr-label {
+  font-size: 13px;
+  color: var(--primary-gold);
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.qr-placeholder {
+  width: 100px;
+  height: 100px;
+  background: var(--card-bg);
+  border: 2px dashed var(--border-gold);
+  border-radius: 12px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  color: #a8a090;
+}
+
+/* ===== RSVP Section ===== */
+.rsvp-intro {
+  text-align: center;
+  max-width: 360px;
+  margin: 0 auto 30px;
+  line-height: 1.7;
+}
+
+.rsvp-intro p {
+  color: #d4c8a8;
+  font-size: 14.5px;
+  margin-bottom: 10px;
+}
+
+.rsvp-intro p:first-child {
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.rsvp-form-card {
+  width: 100%;
+  max-width: 340px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  color: #d4c8a8;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border-gold);
+  border-radius: 10px;
+  color: var(--cream);
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 15px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-gold);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.rsvp-success {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.success-check {
+  font-size: 48px;
+  color: var(--accent-green);
+  margin-bottom: 16px;
+  animation: checkPop 0.6s ease;
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+/* ===== Family Grid ===== */
+.family-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 360px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.family-name {
+  font-size: 12.5px;
+  color: #d4c8a8;
+  padding: 8px 4px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+}
+
+.closing-note,
+.welcome-committee {
+  max-width: 380px;
+  margin: 0 auto 24px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.closing-note p,
+.welcome-committee p {
+  font-size: 12.5px;
+  color: #b9ae96;
+  margin-bottom: 6px;
+}
+
+.closing-note strong,
+.welcome-committee strong {
+  color: var(--cream);
+}
+
+.final-note {
+  max-width: 380px;
+  margin: 0 auto 24px;
+  text-align: center;
+  font-style: italic;
+  font-size: 13px;
+  color: #a8a090;
+  line-height: 1.7;
+}
+
+.final-note p {
+  margin-bottom: 8px;
+}
+
+.signature {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.signature p {
+  font-size: 14px;
+  color: var(--cream);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* ===== Audio Toggle ===== */
+.audio-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--primary-gold);
+  border: 1px solid var(--border-gold);
+  border-radius: 30px;
+  font-size: 13px;
+  cursor: pointer;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.audio-toggle:hover {
+  background: rgba(212, 175, 55, 0.25);
+}
+
+/* ===== Floating Marigold Flowers ===== */
+.floating-flowers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.flower {
+  position: absolute;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 100;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .invitation {
+    padding: 90px 16px 50px;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .section-title {
+    font-size: 24px;
+  }
+
+  .countdown-bar {
+    padding: 8px 12px;
+  }
+
+  .c-unit {
+    min-width: 40px;
+    padding: 5px 3px;
+  }
+
+  .c-value {
+    font-size: 14px;
+  }
+
+  .c-tag {
+    font-size: 7.5px;
+  }
+
+  .family-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ganapati-photo-container {
+    width: 140px;
+    height: 140px;
+  }
+
+  .ganapati-fallback {
+    font-size: 56px;
   }
 }
