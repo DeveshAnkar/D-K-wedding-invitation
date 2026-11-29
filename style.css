@@ -1,0 +1,72 @@
+ 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #4b0714;
+  color: #f9e5b5;
+
+  font-family: "Noto Serif Devanagari",
+               serif;
+}
+
+.invitation {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+
+  background: linear-gradient(
+    145deg,
+    #6b1023,
+    #30040c
+  );
+
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.page {
+  display: none;
+  min-height: 80vh;
+
+  animation: fadeIn 1s ease;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+button {
+  background: #d6a64f;
+  color: #4b0714;
+
+  border: none;
+  border-radius: 30px;
+
+  padding: 14px 28px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
