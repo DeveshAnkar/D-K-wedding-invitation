@@ -1211,8 +1211,8 @@
       const cy = petalCanvas.height * 0.49;
 
       // Initial celebratory burst (55 petals) + initial ambient petals (30 petals)
-      for (let i = 0; i < 85; i++) {
-        petals.push(createFallingPetal(i < 55, cx, cy));
+      for (let i = 0; i < 32; i++) {
+        petals.push(createFallingPetal(i < 22, cx, cy));
       }
 
       if (!petalAnimId) {
@@ -1250,8 +1250,8 @@
 
       pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
 
-      // Continuously spawn new red rose petals from the top across all sections
-      if (petals.length < 48 && Math.random() < 0.35) {
+      // Spawn fewer continuous petals across sections (max 16 on screen)
+      if (petals.length < 16 && Math.random() < 0.12) {
         petals.push(createFallingPetal(false));
       }
 
