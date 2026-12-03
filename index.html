@@ -331,21 +331,52 @@
       pointer-events: none;
     }
 
-    .swipe-cue {
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      background: rgba(255, 253, 248, 0.88);
-      padding: 4px 12px;
-      border-radius: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      animation: swipeNudge 2s infinite;
+    /* Faint Minimalist Swipe Gesture Icon (No Text) */
+    .swipe-gesture-hint {
+      position: relative;
+      width: 54px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.42;
+      transition: opacity 0.3s ease;
     }
 
-    @keyframes swipeNudge {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(-6px); }
+    /* Subtle faint horizontal track line */
+    .swipe-gesture-hint::before {
+      content: '';
+      position: absolute;
+      width: 38px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+      opacity: 0.55;
+    }
+
+    .swipe-gesture-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--gold-dark);
+      animation: swipeGestureSlide 2.2s infinite ease-in-out;
+    }
+
+    /* Default: glides right-to-left (Swipe Left to advance) */
+    @keyframes swipeGestureSlide {
+      0%   { transform: translateX(10px); opacity: 0.25; }
+      45%  { opacity: 0.9; }
+      100% { transform: translateX(-10px); opacity: 0.25; }
+    }
+
+    /* On the final slide: reverses left-to-right (End — Swipe Right to go back) */
+    .swipe-gesture-hint.reverse .swipe-gesture-icon {
+      animation: swipeGestureReverse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes swipeGestureReverse {
+      0%   { transform: translateX(-10px); opacity: 0.25; }
+      45%  { opacity: 0.9; }
+      100% { transform: translateX(10px); opacity: 0.25; }
     }
 
     .page-dots {
@@ -1066,8 +1097,16 @@
       </div>
 
       <!-- SWIPE LEFT CUE & DOTS -->
+      <!-- FAINT SWIPE GESTURE & PAGE DOTS -->
       <div class="swipe-footer-bar">
-        <div class="swipe-cue" id="swipeCue">&larr; Swipe Left</div>
+        <div class="swipe-gesture-hint" id="swipeGestureHint" aria-hidden="true">
+          <svg class="swipe-gesture-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
+            <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/>
+            <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+          </svg>
+        </div>
         <div class="page-dots" id="pageDots"></div>
       </div>
     </div>
@@ -1121,12 +1160,13 @@
     window.addEventListener('focus', playMusic);
 
     /* =========================================
-       2. ROSE PETAL SHOWER BLAST ENGINE
+       2. CONTINUOUS RED ROSE PETAL SHOWER ENGINE
        ========================================= */
     const petalCanvas = document.getElementById('petalCanvas');
     const pCtx = petalCanvas.getContext('2d');
     let petals = [];
     let petalAnimId = null;
+    let isPetalShowerActive = false;
 
     function resizePetalCanvas() {
       const shell = document.getElementById('appShell');
@@ -1136,44 +1176,58 @@
     window.addEventListener('resize', resizePetalCanvas);
     resizePetalCanvas();
 
+    // Rich Red Rose Petal Palette
     const petalColors = [
-      '#f7d6dc', // soft blush rose
-      '#eeb7c2', // dusty pink petal
-      '#e396a6', // classic rose
-      '#fbe6ea', // pale pearl rose
-      '#d97b8f'  // deep rose accent
+      '#c81d25', // classic crimson rose
+      '#a4131c', // deep ruby red
+      '#800f16', // dark velvet rose
+      '#e02835', // bright scarlet petal
+      '#b21822'  // rich red rose
     ];
 
-    function triggerRosePetalBlast() {
+    function createFallingPetal(isBlast = false, cx = 0, cy = 0) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = isBlast ? (4.5 + Math.random() * 9.5) : (0.4 + Math.random() * 1.2);
+      return {
+        x: isBlast ? cx : Math.random() * petalCanvas.width,
+        y: isBlast ? cy : -15 - Math.random() * 60,
+        vx: isBlast ? Math.cos(angle) * speed : (Math.random() - 0.5) * 1.3,
+        vy: isBlast ? Math.sin(angle) * speed - 2.8 : (1.3 + Math.random() * 2.0),
+        gravity: isBlast ? 0.14 : 0.012,
+        drag: isBlast ? 0.95 : 0.996,
+        size: 7 + Math.random() * 9,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.1,
+        swayPhase: Math.random() * Math.PI * 2,
+        color: petalColors[Math.floor(Math.random() * petalColors.length)],
+        alpha: 0.92
+      };
+    }
+
+    function startRedRosePetalShower() {
       petals = [];
+      isPetalShowerActive = true;
       const cx = petalCanvas.width / 2;
       const cy = petalCanvas.height * 0.49;
 
-      // 95 petals: 60 explosive burst petals from the wax seal + 35 gentle showering petals
-      for (let i = 0; i < 95; i++) {
-        const isBlast = i < 60;
-        const angle = Math.random() * Math.PI * 2;
-        const speed = isBlast ? (4.5 + Math.random() * 9.5) : (0.5 + Math.random() * 1.5);
-
-        petals.push({
-          x: isBlast ? cx : Math.random() * petalCanvas.width,
-          y: isBlast ? cy : -20 - Math.random() * 260,
-          vx: isBlast ? Math.cos(angle) * speed : (Math.random() - 0.5) * 1.4,
-          vy: isBlast ? Math.sin(angle) * speed - 2.8 : (1.4 + Math.random() * 2.2),
-          gravity: isBlast ? 0.14 : 0.015,
-          drag: isBlast ? 0.95 : 0.995,
-          size: 7 + Math.random() * 9,
-          rotation: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.12,
-          swayPhase: Math.random() * Math.PI * 2,
-          color: petalColors[Math.floor(Math.random() * petalColors.length)],
-          alpha: 0.95
-        });
+      // Initial celebratory burst (55 petals) + initial ambient petals (30 petals)
+      for (let i = 0; i < 85; i++) {
+        petals.push(createFallingPetal(i < 55, cx, cy));
       }
 
       if (!petalAnimId) {
         animatePetals();
       }
+    }
+
+    function stopRedRosePetalShower() {
+      isPetalShowerActive = false;
+      petals = [];
+      if (petalAnimId) {
+        cancelAnimationFrame(petalAnimId);
+        petalAnimId = null;
+      }
+      pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
     }
 
     function drawSinglePetal(p) {
@@ -1192,18 +1246,25 @@
     }
 
     function animatePetals() {
+      if (!isPetalShowerActive) return;
+
       pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+
+      // Continuously spawn new red rose petals from the top across all sections
+      if (petals.length < 48 && Math.random() < 0.35) {
+        petals.push(createFallingPetal(false));
+      }
 
       for (let i = petals.length - 1; i >= 0; i--) {
         const p = petals[i];
         p.vx *= p.drag;
         p.vy = p.vy * p.drag + p.gravity;
-        p.swayPhase += 0.05;
+        p.swayPhase += 0.045;
         p.x += p.vx + Math.sin(p.swayPhase) * 0.65;
         p.y += p.vy;
         p.rotation += p.rotSpeed;
 
-        if (p.y > petalCanvas.height - 60) {
+        if (p.y > petalCanvas.height - 50) {
           p.alpha -= 0.025;
         }
 
@@ -1214,25 +1275,18 @@
         }
       }
 
-      if (petals.length > 0) {
-        petalAnimId = requestAnimationFrame(animatePetals);
-      } else {
-        petalAnimId = null;
-        pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
-      }
+      petalAnimId = requestAnimationFrame(animatePetals);
     }
 
     /* =========================================
-       3. REALISTIC 3D ENVELOPE FLAP OPENING
-       ========================================= */
-    /* =========================================
-       3. REALISTIC 3D ENVELOPE + VIDEO + 5s NAME REVEAL
+       3. OPEN & CLOSE/RESET ENVELOPE CONTROLLER
        ========================================= */
     const envelopeStage = document.getElementById('envelopeStage');
     const openSealBtn = document.getElementById('openSealBtn');
     const carouselContainer = document.getElementById('carouselContainer');
     const cardBgVideo = document.getElementById('cardBgVideo');
     const heroNames = document.getElementById('heroNames');
+    let nameRevealTimer = null;
 
     openSealBtn.addEventListener('click', () => {
       if (isInvitationOpened) return;
@@ -1246,7 +1300,7 @@
       envelopeStage.classList.add('opened');
       carouselContainer.classList.add('revealed');
 
-      // 3. Play video_1.mp4 behind the card (reset to 0s first)
+      // 3. Play video behind the card
       cardBgVideo.currentTime = 0;
       const vidPromise = cardBgVideo.play();
       if (vidPromise !== undefined) {
@@ -1255,19 +1309,43 @@
         });
       }
 
-      // 4. Fire the rose petal blast as the seal breaks open
+      // 4. Start continuous red rose petal shower across all sections
       setTimeout(() => {
-        triggerRosePetalBlast();
+        startRedRosePetalShower();
       }, 180);
 
-      // 5. Reveal the couple's names after 5 seconds (once the ribbon finishes opening)
-      setTimeout(() => {
+      // 5. Reveal couple names after 5 seconds
+      clearTimeout(nameRevealTimer);
+      nameRevealTimer = setTimeout(() => {
         heroNames.classList.add('show-names');
       }, 5000);
     });
 
+    function closeAndResetInvitation() {
+      if (!isInvitationOpened) return;
+      isInvitationOpened = false;
+
+      // 1. Stop continuous red rose petals & pause music
+      stopRedRosePetalShower();
+      pauseMusic();
+      audioToggleBtn.classList.remove('visible');
+
+      // 2. Close the 3D envelope flaps back to the front cover image
+      envelopeStage.classList.remove('opened');
+      carouselContainer.classList.remove('revealed');
+
+      // 3. Reset video, name timer, and return carousel silently to Page 1
+      clearTimeout(nameRevealTimer);
+      setTimeout(() => {
+        cardBgVideo.pause();
+        cardBgVideo.currentTime = 0;
+        heroNames.classList.remove('show-names');
+        goToSlide(0);
+      }, 650);
+    }
+
     /* =========================================
-       4. SWIPE-LEFT HORIZONTAL CAROUSEL
+       4. SWIPE-LEFT HORIZONTAL CAROUSEL (+ EXTREME LEFT RESET)
        ========================================= */
     const carouselTrack = document.getElementById('carouselTrack');
     const slides = Array.from(document.querySelectorAll('.slide-page'));
@@ -1286,6 +1364,8 @@
       pageDots.appendChild(dot);
     });
 
+    const swipeGestureHint = document.getElementById('swipeGestureHint');
+
     function goToSlide(index) {
       currentIndex = Math.max(0, Math.min(index, slides.length - 1));
       carouselTrack.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
@@ -1295,7 +1375,12 @@
         dot.classList.toggle('active', idx === currentIndex);
       });
 
-      swipeCue.style.display = currentIndex === slides.length - 1 ? 'none' : 'block';
+      // Reverse the faint swipe icon direction on the final slide (End | Swipe Right)
+      if (currentIndex === slides.length - 1) {
+        swipeGestureHint.classList.add('reverse');
+      } else {
+        swipeGestureHint.classList.remove('reverse');
+      }
     }
 
     function onDragStart(clientX, target) {
@@ -1318,12 +1403,22 @@
       if (!isDragging) return;
       isDragging = false;
       const diff = clientX - startX;
-      const threshold = 50;
+      const threshold = 55;
 
-      if (diff < -threshold && currentIndex < slides.length - 1) {
-        goToSlide(currentIndex + 1);
-      } else if (diff > threshold && currentIndex > 0) {
-        goToSlide(currentIndex - 1);
+      if (diff < -threshold) {
+        // Swipe Left: advance forward, stop at the End (do NOT reset)
+        if (currentIndex < slides.length - 1) {
+          goToSlide(currentIndex + 1);
+        } else {
+          goToSlide(currentIndex);
+        }
+      } else if (diff > threshold) {
+        // Swipe Right: go back, or reset & close envelope on extreme swipe right at Page 1
+        if (currentIndex > 0) {
+          goToSlide(currentIndex - 1);
+        } else {
+          closeAndResetInvitation();
+        }
       } else {
         goToSlide(currentIndex);
       }
