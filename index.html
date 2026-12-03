@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>शुभविवाह | चि. देवेश (लक्ष्मीकांत) आणि चि. सौ. का. केतकी — २६ जानेवारी २०२७</title>
 
-  <!-- Google Fonts: Noto Serif Devanagari, Tiro Devanagari Marathi & Hind -->
+  <!-- Google Fonts: Noto Serif Devanagari, Tiro Devanagari Marathi, Cinzel & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Serif+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,15 +22,15 @@
             parchment: '#FAF4E8',
             ivory: '#FFFDF8',
             crimson: {
-              DEFAULT: '#7A1622',
-              dark: '#4B0B13',
-              royal: '#8E1B29',
+              DEFAULT: '#6B0F1A',
+              dark: '#420810',
+              royal: '#881624',
             },
             antique: {
-              DEFAULT: '#C89B2B',
-              gold: '#E2B842',
-              light: '#F7E7B4',
-              dark: '#8C6812',
+              DEFAULT: '#D4AF37',
+              gold: '#E6C252',
+              light: '#F9EBB2',
+              dark: '#967418',
             },
             marigold: {
               DEFAULT: '#E67E22',
@@ -43,14 +43,14 @@
             charcoal: '#2A1E1A',
           },
           fontFamily: {
-            display: ['Noto Serif Devanagari', 'serif'],
-            serif: ['Tiro Devanagari Marathi', 'Noto Serif Devanagari', 'serif'],
-            sans: ['Hind', 'Noto Serif Devanagari', 'sans-serif'],
+            display: ['Noto Serif Devanagari', 'Cinzel', 'serif'],
+            serif: ['Tiro Devanagari Marathi', 'Cormorant Garamond', 'Noto Serif Devanagari', 'serif'],
+            sans: ['Noto Serif Devanagari', 'sans-serif'],
           },
           boxShadow: {
-            'royal': '0 20px 50px -12px rgba(75, 11, 19, 0.25)',
-            'gold': '0 10px 30px -5px rgba(200, 155, 43, 0.35)',
-            'emboss': 'inset 0 2px 4px rgba(255, 248, 220, 0.45), 0 12px 28px rgba(42, 10, 14, 0.5)',
+            'royal': '0 22px 55px -12px rgba(66, 8, 16, 0.28)',
+            'gold': '0 10px 30px -5px rgba(212, 175, 55, 0.38)',
+            'emboss': 'inset 0 2px 5px rgba(255, 248, 220, 0.45), 0 14px 32px rgba(34, 6, 10, 0.55)',
           }
         }
       }
@@ -58,52 +58,52 @@
   </script>
 
   <style>
-    /* 3D Invitation Gatefold Perspective & Animations */
+    /* 3D Bi-Fold Gatefold Perspective & Smooth Door Transitions */
     .perspective-stage {
-      perspective: 2200px;
+      perspective: 2400px;
     }
 
     .gate-door-left {
       transform-origin: left center;
-      transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease 0.4s;
+      transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.05s ease 0.45s;
       backface-visibility: hidden;
     }
 
     .gate-door-right {
       transform-origin: right center;
-      transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease 0.4s;
+      transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.05s ease 0.45s;
       backface-visibility: hidden;
     }
 
     .envelope-open .gate-door-left {
-      transform: rotateY(-125deg);
+      transform: rotateY(-128deg);
       opacity: 0;
       pointer-events: none;
     }
 
     .envelope-open .gate-door-right {
-      transform: rotateY(125deg);
+      transform: rotateY(128deg);
       opacity: 0;
       pointer-events: none;
     }
 
-    .seal-btn {
-      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    .cover-content-layer {
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
     }
 
-    .envelope-open .seal-btn {
-      transform: scale(1.65) rotate(25deg);
+    .envelope-open .cover-content-layer {
+      transform: scale(1.18);
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Royal Velvet Texture Pattern */
+    /* Royal Velvet Texture */
     .velvet-royal {
-      background-color: #630F1A;
+      background-color: #6B0F1A;
       background-image:
-        radial-gradient(circle at 50% 45%, rgba(226, 184, 66, 0.16) 0%, transparent 62%),
-        repeating-linear-gradient(45deg, rgba(255, 215, 130, 0.03) 0px, rgba(255, 215, 130, 0.03) 2px, transparent 2px, transparent 8px),
-        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 0px, rgba(0, 0, 0, 0.12) 2px, transparent 2px, transparent 8px);
+        radial-gradient(circle at 50% 48%, rgba(230, 194, 82, 0.18) 0%, transparent 65%),
+        repeating-linear-gradient(45deg, rgba(255, 223, 140, 0.035) 0px, rgba(255, 223, 140, 0.035) 2px, transparent 2px, transparent 8px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 2px, transparent 2px, transparent 8px);
     }
 
     /* Gold Foil Shimmer */
@@ -113,16 +113,16 @@
     }
 
     .gold-foil-text {
-      background: linear-gradient(90deg, #C89B2B 0%, #FFF2B2 35%, #E2B842 50%, #FFF2B2 65%, #C89B2B 100%);
+      background: linear-gradient(90deg, #D4AF37 0%, #FFF4B8 35%, #E6C252 50%, #FFF4B8 65%, #D4AF37 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: goldShimmer 4.5s linear infinite;
+      animation: goldShimmer 4.2s linear infinite;
     }
 
     @keyframes pulseHalo {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(226, 184, 66, 0.65); }
-      50% { transform: scale(1.04); box-shadow: 0 0 0 18px rgba(226, 184, 66, 0); }
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+      50% { transform: scale(1.035); box-shadow: 0 0 0 18px rgba(212, 175, 55, 0); }
     }
 
     .seal-pulse {
@@ -135,7 +135,7 @@
     }
 
     .animate-spin-slow {
-      animation: spinSlow 90s linear infinite;
+      animation: spinSlow 95s linear infinite;
     }
 
     @keyframes floatGentle {
@@ -147,21 +147,21 @@
       animation: floatGentle 4.5s ease-in-out infinite;
     }
 
-    /* Ornate Parchment Frame */
+    /* Ornate Parchment Folio */
     .royal-folio {
-      background: linear-gradient(180deg, #FFFDF8 0%, #FAF2E1 100%);
-      border: 1.5px solid rgba(200, 155, 43, 0.65);
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.96) 0%, rgba(250, 242, 225, 0.95) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
       box-shadow:
-        inset 0 0 0 5px #FFFDF8,
-        inset 0 0 0 7px rgba(200, 155, 43, 0.45),
-        0 24px 60px -15px rgba(75, 11, 19, 0.22);
+        inset 0 0 0 5px rgba(255, 253, 248, 0.9),
+        inset 0 0 0 7px rgba(212, 175, 55, 0.45),
+        0 24px 60px -15px rgba(66, 8, 16, 0.22);
     }
 
-    /* Parchment Underline Input (No Boxy Google Form Feel) */
+    /* Royal Parchment Input */
     .parchment-input {
-      background: rgba(255, 253, 248, 0.7);
+      background: rgba(255, 253, 248, 0.8);
       border: none;
-      border-bottom: 2px solid rgba(200, 155, 43, 0.65);
+      border-bottom: 2px solid rgba(212, 175, 55, 0.7);
       border-radius: 0.75rem 0.75rem 0 0;
       transition: all 0.25s ease;
     }
@@ -169,15 +169,15 @@
     .parchment-input:focus {
       outline: none;
       background: #FFFDF8;
-      border-bottom-color: #7A1622;
-      box-shadow: 0 6px 16px -6px rgba(122, 22, 34, 0.18);
+      border-bottom-color: #6B0F1A;
+      box-shadow: 0 6px 16px -6px rgba(107, 15, 26, 0.2);
     }
 
     /* Reveal on Scroll */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
       opacity: 1;
@@ -187,47 +187,40 @@
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #FAF4E8; }
-    ::-webkit-scrollbar-thumb { background: #C89B2B; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #7A1622; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6B0F1A; }
   </style>
 </head>
 
 <body class="bg-parchment text-charcoal font-sans antialiased selection:bg-crimson selection:text-ivory overflow-x-hidden relative">
 
-  <!-- गुलाब पाकळ्या व झेंडू फुलांच्या वर्षावासाठी फुल-स्क्रीन कॅनव्हास (Rose Petals & Marigold Blossoms Canvas) -->
+  <!-- गुगल फॉर्म संकलनासाठी अदृश्य आयफ्रेम (Silent Google Form Target) -->
+  <iframe name="hidden_gform_iframe" id="hidden_gform_iframe" class="hidden" title="Google Form Target"></iframe>
+
+  <!-- विवाह मंगल संगीत ऑडिओ एलिमेंट (Audio-track.mp3 + Web Audio Synthesizer Fallback) -->
+  <audio id="wedding-audio-el" src="assets/audio/Audio-track.mp3" loop preload="auto"></audio>
+
+  <!-- गुलाब पाकळ्या व झेंडू फुलांचा ३D वर्षाव कॅनव्हास (Rose Petals & Marigold Blossoms Canvas) -->
   <canvas id="petals-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
-  <!-- सूचना संदेश (Toast Notification) -->
+  <!-- सूचना संदेश (Toast Notification Container) -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
-
-  <!-- वेडिंग ऑडियो ट्रॅक (Wedding Audio Track) -->
-  <audio id="bgAudio" loop src="assets/audio/Audio-track.mp3"></audio>
 
   <!-- ===================================================================== -->
   <!-- १. बंद शाही निमंत्रण पत्रिका आवरण (CLOSED 3D ROYAL INVITATION COVER)   -->
+  <!--    (Non-overlapping Top, Middle Seal, and Bottom Flex Bands)          -->
   <!-- ===================================================================== -->
-  <div id="closed-envelope-overlay" class="fixed inset-0 z-40 perspective-stage flex items-center justify-center overflow-hidden select-none">
+  <div id="closed-envelope-overlay" role="button" tabindex="0" aria-label="शुभ पत्रिका उघडण्यासाठी स्पर्श करा"
+    class="fixed inset-0 z-40 perspective-stage flex items-center justify-center overflow-hidden select-none cursor-pointer">
 
     <!-- डावे शाही मखमली दार (Left Velvet Gatefold Door) -->
-    <div id="gate-left" class="gate-door-left absolute inset-y-0 left-0 w-1/2 velvet-royal border-r-2 border-antique/70 flex flex-col justify-between p-4 sm:p-8 overflow-hidden">
-      <!-- कोपऱ्यातील सुवर्ण नक्षी -->
-      <svg class="w-20 h-20 sm:w-28 sm:h-28 text-antique/60" viewBox="0 0 100 100" fill="none">
+    <div id="gate-left" class="gate-door-left absolute inset-y-0 left-0 w-1/2 velvet-royal border-r-2 border-antique/75 flex flex-col justify-between p-4 sm:p-8 overflow-hidden">
+      <svg class="w-16 h-16 sm:w-24 sm:h-24 text-antique/60" viewBox="0 0 100 100" fill="none">
         <path d="M5 5 H65 C35 5 5 35 5 65 Z" fill="currentColor" fill-opacity="0.35"/>
         <path d="M5 5 H85 M5 5 V85" stroke="currentColor" stroke-width="2.5"/>
         <circle cx="28" cy="28" r="8" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M18 42 Q28 28 42 18" stroke="currentColor" stroke-width="1.5"/>
       </svg>
-
-      <!-- डाव्या बाजूचा शुभ स्वस्तिक व कलश अलंकार -->
-      <div class="my-auto flex flex-col items-center pr-6 sm:pr-14 opacity-85">
-        <div class="text-right">
-          <p class="font-display text-antique-light text-xs sm:text-base tracking-wide mb-1">॥ श्री गणेशाय नमः ॥</p>
-          <p class="font-display text-antique text-lg sm:text-3xl font-bold">शुभविवाह</p>
-          <p class="font-serif text-antique-light/90 text-xs sm:text-base mt-1">चि. देवेश</p>
-        </div>
-      </div>
-
-      <svg class="w-20 h-20 sm:w-28 sm:h-28 text-antique/60 -rotate-90" viewBox="0 0 100 100" fill="none">
+      <svg class="w-16 h-16 sm:w-24 sm:h-24 text-antique/60 -rotate-90" viewBox="0 0 100 100" fill="none">
         <path d="M5 5 H65 C35 5 5 35 5 65 Z" fill="currentColor" fill-opacity="0.35"/>
         <path d="M5 5 H85 M5 5 V85" stroke="currentColor" stroke-width="2.5"/>
         <circle cx="28" cy="28" r="8" stroke="currentColor" stroke-width="1.8"/>
@@ -235,72 +228,77 @@
     </div>
 
     <!-- उजवे शाही मखमली दार (Right Velvet Gatefold Door) -->
-    <div id="gate-right" class="gate-door-right absolute inset-y-0 right-0 w-1/2 velvet-royal border-l-2 border-antique/70 flex flex-col justify-between items-end p-4 sm:p-8 overflow-hidden">
-      <svg class="w-20 h-20 sm:w-28 sm:h-28 text-antique/60 rotate-90" viewBox="0 0 100 100" fill="none">
+    <div id="gate-right" class="gate-door-right absolute inset-y-0 right-0 w-1/2 velvet-royal border-l-2 border-antique/75 flex flex-col justify-between items-end p-4 sm:p-8 overflow-hidden">
+      <svg class="w-16 h-16 sm:w-24 sm:h-24 text-antique/60 rotate-90" viewBox="0 0 100 100" fill="none">
         <path d="M5 5 H65 C35 5 5 35 5 65 Z" fill="currentColor" fill-opacity="0.35"/>
         <path d="M5 5 H85 M5 5 V85" stroke="currentColor" stroke-width="2.5"/>
         <circle cx="28" cy="28" r="8" stroke="currentColor" stroke-width="1.8"/>
       </svg>
-
-      <!-- उजव्या बाजूचा शुभ संदेश -->
-      <div class="my-auto flex flex-col items-center pl-6 sm:pl-14 opacity-85">
-        <div class="text-left">
-          <p class="font-display text-antique-light text-xs sm:text-base tracking-wide mb-1">॥ श्री तुळजाभवानी प्रसन्न ॥</p>
-          <p class="font-display text-antique text-lg sm:text-3xl font-bold">निमंत्रण</p>
-          <p class="font-serif text-antique-light/90 text-xs sm:text-base mt-1">चि. सौ. का. केतकी</p>
-        </div>
-      </div>
-
-      <svg class="w-20 h-20 sm:w-28 sm:h-28 text-antique/60 rotate-180" viewBox="0 0 100 100" fill="none">
+      <svg class="w-16 h-16 sm:w-24 sm:h-24 text-antique/60 rotate-180" viewBox="0 0 100 100" fill="none">
         <path d="M5 5 H65 C35 5 5 35 5 65 Z" fill="currentColor" fill-opacity="0.35"/>
         <path d="M5 5 H85 M5 5 V85" stroke="currentColor" stroke-width="2.5"/>
         <circle cx="28" cy="28" r="8" stroke="currentColor" stroke-width="1.8"/>
       </svg>
     </div>
 
-    <!-- मध्यभागी असलेली सुवर्ण राजमुद्रा व स्पर्श बटण (Center Golden Shree Ganesh Seal) -->
-    <div id="envelope-center-trigger" role="button" tabindex="0" aria-label="शुभ पत्रिका उघडण्यासाठी स्पर्श करा"
-      class="seal-btn relative z-10 flex flex-col items-center justify-center text-center px-4 cursor-pointer group">
+    <!-- आवरणावरील तीन स्वतंत्र भाग (Non-overlapping Top, Center Seal, Bottom) -->
+    <div id="envelope-center-trigger" class="cover-content-layer relative z-10 w-full max-w-2xl h-full max-h-[92vh] flex flex-col items-center justify-between py-6 sm:py-10 px-4 text-center">
 
-      <!-- मंगल कलश व देवदेवता वंदना -->
-      <div class="mb-5 px-5 py-2 rounded-full bg-crimson-dark/90 border border-antique/70 shadow-emboss">
-        <p class="font-display text-xs sm:text-sm text-antique-light font-semibold">
+      <!-- १. वरचा भाग (Top Band: Swastik + Family Wedding Header clearly above seal) -->
+      <div class="w-full flex flex-col items-center gap-2">
+        <p class="font-display text-[11px] sm:text-xs text-antique-light/90 tracking-wide">
           ॥ श्री आसरा माता प्रसन्न ॥ • ॥ श्री गणेशाय नमः ॥ • ॥ श्री तुळजाभवानी माता प्रसन्न ॥
         </p>
-      </div>
-
-      <!-- सुवर्ण राजमुद्रा (Embossed Golden Medallion Seal) -->
-      <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-antique-light via-antique to-antique-dark p-2 shadow-emboss seal-pulse group-hover:scale-105 transition-transform duration-300">
-        <div class="w-full h-full rounded-full bg-crimson-dark border-2 border-antique-light/80 flex flex-col items-center justify-center p-3 relative overflow-hidden">
-          <!-- फिरणारे सुवर्ण चक्र -->
-          <svg class="w-32 h-32 sm:w-36 sm:h-36 text-antique/35 absolute animate-spin-slow" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
-            <circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="0.8"/>
-          </svg>
-
-          <!-- श्री गणेश सुवर्ण प्रतिमा -->
-          <svg class="w-14 h-14 sm:w-16 sm:h-16 text-antique-light mb-1 relative z-10" viewBox="0 0 64 64" fill="none">
-            <path d="M32 5 L36 13 L28 13 Z" fill="#F7E7B4"/>
-            <path d="M22 16 Q32 10 42 16" stroke="#E2B842" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M22 25 C22 18, 42 18, 42 25 C42 31, 35 32, 34 39 C33 45, 38 49, 42 46 C44 44, 43 41, 40 42" stroke="#F7E7B4" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M20 24 C13 23, 12 34, 19 35" stroke="#E2B842" stroke-width="2" stroke-linecap="round"/>
-            <path d="M44 24 C51 23, 52 34, 45 35" stroke="#E2B842" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="32" cy="21" r="1.8" fill="#E67E22"/>
-            <path d="M18 53 Q32 47 46 53 Q32 59 18 53 Z" fill="#E2B842" fill-opacity="0.35" stroke="#F7E7B4" stroke-width="1.5"/>
-          </svg>
-
-          <span class="font-display text-base sm:text-lg font-bold gold-foil-text relative z-10">देवेश • केतकी</span>
-          <span class="text-[11px] sm:text-xs text-antique-light/90 font-serif relative z-10">२६ जानेवारी २०२७</span>
+        <div class="px-5 py-2.5 rounded-2xl bg-crimson-dark/95 border border-antique/80 shadow-emboss max-w-xl">
+          <p class="font-display text-xs sm:text-base font-bold text-antique-light flex items-center justify-center gap-2 leading-snug">
+            <span class="text-antique text-base sm:text-lg">卐</span>
+            <span>सस्नेह निमंत्रण • आनकर व ठाकूर (रघुवंशी) परिवार शुभविवाह सोहळा</span>
+            <span class="text-antique text-base sm:text-lg">卐</span>
+          </p>
         </div>
       </div>
 
-      <!-- स्पर्श सूचना (Tap Prompt) -->
-      <div class="mt-6 px-7 py-3 rounded-full bg-gradient-to-r from-antique-dark via-antique to-antique-dark text-crimson-dark font-display font-extrabold text-sm sm:text-lg shadow-emboss border border-antique-light group-hover:brightness-110 transition">
-        ✨ शुभ पत्रिका उघडण्यासाठी स्पर्श करा ✨
+      <!-- २. मध्यभाग (Middle Band: Glowing Embossed Shree Ganesh Medallion Seal) -->
+      <div class="my-2 flex items-center justify-center">
+        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-antique-light via-antique to-antique-dark p-2 shadow-emboss seal-pulse hover:scale-105 transition-transform duration-300">
+          <div class="w-full h-full rounded-full bg-crimson-dark border-2 border-antique-light/85 flex flex-col items-center justify-center p-3 relative overflow-hidden">
+            <svg class="w-28 h-28 sm:w-36 sm:h-36 text-antique/35 absolute animate-spin-slow" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+              <circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="0.8"/>
+            </svg>
+
+            <!-- श्री गणेश सुवर्ण प्रतिमा -->
+            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-antique-light mb-1 relative z-10" viewBox="0 0 64 64" fill="none">
+              <path d="M32 5 L36 13 L28 13 Z" fill="#F9EBB2"/>
+              <path d="M22 16 Q32 10 42 16" stroke="#E6C252" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M22 25 C22 18, 42 18, 42 25 C42 31, 35 32, 34 39 C33 45, 38 49, 42 46 C44 44, 43 41, 40 42" stroke="#F9EBB2" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M20 24 C13 23, 12 34, 19 35" stroke="#E6C252" stroke-width="2" stroke-linecap="round"/>
+              <path d="M44 24 C51 23, 52 34, 45 35" stroke="#E6C252" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="21" r="1.8" fill="#E67E22"/>
+              <path d="M18 53 Q32 47 46 53 Q32 59 18 53 Z" fill="#E6C252" fill-opacity="0.35" stroke="#F9EBB2" stroke-width="1.5"/>
+            </svg>
+
+            <span class="font-display text-sm sm:text-base font-bold gold-foil-text relative z-10">शुभविवाह</span>
+            <span class="text-[11px] sm:text-xs text-antique-light/95 font-serif relative z-10">२६ जानेवारी २०२७</span>
+          </div>
+        </div>
       </div>
-      <p class="mt-2 text-xs text-antique-light/85 font-serif">
-        (पत्रिका उघडताच पुष्पवृष्टी व मंगल सोहळ्याचे दर्शन होईल)
-      </p>
+
+      <!-- ३. खालचा भाग (Bottom Band: Couple Names & Tap Prompt clearly below seal) -->
+      <div class="w-full flex flex-col items-center gap-3">
+        <div class="px-5 py-2.5 rounded-2xl bg-crimson-dark/90 border border-antique/65 shadow-emboss">
+          <p class="font-display text-base sm:text-xl font-extrabold gold-foil-text leading-snug">
+            चि. देवेश उर्फ लक्ष्मीकांत <span class="text-marigold-light mx-1">♥</span> चि. सौ. का. केतकी
+          </p>
+          <p class="font-serif text-xs sm:text-sm text-antique-light/90 mt-0.5">
+            मंगळवार, दिनांक २६ जानेवारी २०२७ • सकाळी ८:४५ वा. • अमरावती
+          </p>
+        </div>
+
+        <div class="px-7 py-3 rounded-full bg-gradient-to-r from-antique-dark via-antique to-antique-dark text-crimson-dark font-display font-extrabold text-sm sm:text-lg shadow-emboss border border-antique-light hover:brightness-110 transition">
+          ✨ शुभ पत्रिका उघडण्यासाठी स्पर्श करा ✨
+        </div>
+      </div>
     </div>
   </div>
 
@@ -309,25 +307,21 @@
   <!-- ===================================================================== -->
   <div id="opened-invitation-wrapper" class="relative z-10 transition-opacity duration-1000">
 
-    <!-- पार्श्वभूमीतील शुभ मंडला नक्षी -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-[0.045] flex items-center justify-center">
-      <svg class="w-[980px] h-[980px] text-crimson animate-spin-slow" viewBox="0 0 200 200" fill="none">
+    <!-- पार्श्वभूमीतील सुवर्ण मंडला व hand-in-hand.jpeg वॉटरमार्क -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center">
+      <img id="bg-watermark-img" src="assets/images/hand-in-hand.jpeg" alt="मंगल विवाह पार्श्वभूमी"
+        class="w-full h-full object-cover opacity-[0.06] mix-blend-multiply" />
+      <svg class="w-[980px] h-[980px] text-crimson opacity-[0.045] absolute animate-spin-slow" viewBox="0 0 200 200" fill="none">
         <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2"/>
         <circle cx="100" cy="100" r="78" stroke="currentColor" stroke-width="0.9"/>
         <circle cx="100" cy="100" r="55" stroke="currentColor" stroke-width="0.6"/>
         <circle cx="100" cy="100" r="30" stroke="currentColor" stroke-width="0.9"/>
-        <g stroke="currentColor" stroke-width="0.7">
-          <path d="M100 5 C115 35, 115 65, 100 95 C85 65, 85 35, 100 5 Z"/>
-          <path d="M100 195 C115 165, 115 135, 100 105 C85 135, 85 165, 100 195 Z"/>
-          <path d="M5 100 C35 85, 65 85, 95 100 C65 115, 35 115, 5 100 Z"/>
-          <path d="M195 100 C165 85, 135 85, 105 100 C135 115, 165 115, 195 100 Z"/>
-        </g>
       </svg>
     </div>
 
     <!-- तरंगती शीर्ष पट्टी (Floating Royal Header Controls) -->
     <header class="sticky top-0 z-30 py-3 px-3 sm:px-6">
-      <nav class="max-w-6xl mx-auto bg-ivory/95 backdrop-blur-md border border-antique/60 rounded-full px-4 sm:px-6 py-2 shadow-royal flex items-center justify-between gap-2">
+      <nav class="max-w-6xl mx-auto bg-ivory/95 backdrop-blur-md border border-antique/70 rounded-full px-4 sm:px-6 py-2 shadow-royal flex items-center justify-between gap-2">
         <a href="#hero" class="flex items-center gap-2">
           <span class="w-8 h-8 rounded-full bg-crimson text-antique-light flex items-center justify-center font-display font-bold text-xs border border-antique">
             ॐ
@@ -348,14 +342,14 @@
         <div class="flex items-center gap-2">
           <!-- पुष्पवृष्टी बटण -->
           <button id="shower-btn" type="button" title="पुष्पवृष्टी करा"
-            class="px-3 py-1.5 rounded-full bg-parchment hover:bg-antique/20 border border-antique/60 text-crimson text-xs font-bold transition cursor-pointer">
+            class="px-3 py-1.5 rounded-full bg-parchment hover:bg-antique/20 border border-antique/70 text-crimson text-xs font-bold transition cursor-pointer">
             🌹 पुष्पवृष्टी
           </button>
 
-          <!-- मंगल नाद (तंबोरा/शहनाई) -->
+          <!-- मंगल संगीत नियंत्रण बटण (Audio Mute/Unmute Toggle) -->
           <button id="audio-toggle" type="button"
-            class="px-3 py-1.5 rounded-full bg-parchment hover:bg-antique/20 border border-antique/60 text-crimson text-xs font-bold transition cursor-pointer">
-            🎵 <span id="audio-label" class="hidden sm:inline">मंगल नाद</span>
+            class="px-3 py-1.5 rounded-full bg-parchment hover:bg-antique/20 border border-antique/70 text-crimson text-xs font-bold transition cursor-pointer">
+            <span id="audio-icon">🎵</span> <span id="audio-label" class="hidden sm:inline">मंगल संगीत</span>
           </button>
 
           <!-- पत्रिका पुन्हा बंद करा बटण -->
@@ -368,47 +362,45 @@
     </header>
 
     <!-- =================================================================== -->
-    <!-- मुख्य निमंत्रण पत्रिका पान १ (HERO FOLIO + TOP COUNTDOWN + ARTWORK)  -->
+    <!-- मुख्य निमंत्रण पत्रिका पान १ (HERO FOLIO + TOP COUNTDOWN + SHOWCASE) -->
     <!-- =================================================================== -->
-    <section id="hero" class="relative z-10 pt-4 pb-12 px-3 sm:px-6">
+    <section id="hero" class="relative z-10 pt-3 pb-12 px-3 sm:px-6">
       <!-- झेंडू व आंब्याच्या पानांचे पारंपारिक तोरण (Mango Leaf & Marigold Toran) -->
       <div class="max-w-5xl mx-auto mb-3">
         <svg class="w-full h-11 sm:h-14" viewBox="0 0 900 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 6 Q112 46 225 6 Q337 46 450 6 Q562 46 675 6 Q787 46 900 6" stroke="#C89B2B" stroke-width="2" fill="none"/>
+          <path d="M0 6 Q112 46 225 6 Q337 46 450 6 Q562 46 675 6 Q787 46 900 6" stroke="#D4AF37" stroke-width="2" fill="none"/>
           <path d="M0 10 Q112 50 225 10 Q337 50 450 10 Q562 50 675 10 Q787 50 900 10" stroke="#185432" stroke-width="1.3" stroke-dasharray="5 3" fill="none"/>
-          <!-- झेंडूची फुले -->
           <circle cx="112" cy="27" r="6" fill="#E67E22"/>
-          <circle cx="112" cy="40" r="4" fill="#7A1622"/>
+          <circle cx="112" cy="40" r="4" fill="#6B0F1A"/>
           <circle cx="337" cy="27" r="6" fill="#E67E22"/>
-          <circle cx="337" cy="40" r="4" fill="#7A1622"/>
+          <circle cx="337" cy="40" r="4" fill="#6B0F1A"/>
           <circle cx="562" cy="27" r="6" fill="#E67E22"/>
-          <circle cx="562" cy="40" r="4" fill="#7A1622"/>
+          <circle cx="562" cy="40" r="4" fill="#6B0F1A"/>
           <circle cx="787" cy="27" r="6" fill="#E67E22"/>
-          <circle cx="787" cy="40" r="4" fill="#7A1622"/>
-          <!-- शुभ स्वस्तिक केंद्रस्थानी -->
-          <circle cx="450" cy="22" r="11" fill="#7A1622" stroke="#E2B842" stroke-width="1.5"/>
-          <text x="450" y="26" text-anchor="middle" fill="#F7E7B4" font-size="12" font-weight="bold">सस्नेह निमंत्रण</text>
+          <circle cx="787" cy="40" r="4" fill="#6B0F1A"/>
+          <circle cx="450" cy="22" r="11" fill="#6B0F1A" stroke="#E6C252" stroke-width="1.5"/>
+          <text x="450" y="26" text-anchor="middle" fill="#F9EBB2" font-size="12" font-weight="bold">卐</text>
         </svg>
       </div>
 
       <div class="max-w-5xl mx-auto royal-folio rounded-[2.2rem] px-5 sm:px-12 py-8 sm:py-12 text-center relative overflow-hidden">
 
         <!-- चार कोपऱ्यांतील मयूर व कमळ सुवर्ण कलाकुसर -->
-        <svg class="w-16 h-16 text-antique/55 absolute top-4 left-4" viewBox="0 0 64 64" fill="none">
+        <svg class="w-16 h-16 text-antique/60 absolute top-4 left-4" viewBox="0 0 64 64" fill="none">
           <path d="M6 6 H38 C20 6 6 20 6 38 Z" fill="currentColor"/>
-          <circle cx="20" cy="20" r="4" stroke="#7A1622" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="4" stroke="#6B0F1A" stroke-width="1.5"/>
         </svg>
-        <svg class="w-16 h-16 text-antique/55 absolute top-4 right-4 rotate-90" viewBox="0 0 64 64" fill="none">
+        <svg class="w-16 h-16 text-antique/60 absolute top-4 right-4 rotate-90" viewBox="0 0 64 64" fill="none">
           <path d="M6 6 H38 C20 6 6 20 6 38 Z" fill="currentColor"/>
-          <circle cx="20" cy="20" r="4" stroke="#7A1622" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="4" stroke="#6B0F1A" stroke-width="1.5"/>
         </svg>
-        <svg class="w-16 h-16 text-antique/55 absolute bottom-4 left-4 -rotate-90" viewBox="0 0 64 64" fill="none">
+        <svg class="w-16 h-16 text-antique/60 absolute bottom-4 left-4 -rotate-90" viewBox="0 0 64 64" fill="none">
           <path d="M6 6 H38 C20 6 6 20 6 38 Z" fill="currentColor"/>
-          <circle cx="20" cy="20" r="4" stroke="#7A1622" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="4" stroke="#6B0F1A" stroke-width="1.5"/>
         </svg>
-        <svg class="w-16 h-16 text-antique/55 absolute bottom-4 right-4 rotate-180" viewBox="0 0 64 64" fill="none">
+        <svg class="w-16 h-16 text-antique/60 absolute bottom-4 right-4 rotate-180" viewBox="0 0 64 64" fill="none">
           <path d="M6 6 H38 C20 6 6 20 6 38 Z" fill="currentColor"/>
-          <circle cx="20" cy="20" r="4" stroke="#7A1622" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="4" stroke="#6B0F1A" stroke-width="1.5"/>
         </svg>
 
         <!-- मंगलाचरण -->
@@ -425,73 +417,50 @@
           </p>
           <div id="countdown" class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
             <!-- MM: महिने -->
-            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/70">
+            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/75">
               <span id="cd-months" class="block font-display text-xl sm:text-2xl font-extrabold text-antique-light">००</span>
-              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">महिने</span>
+              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">महिने (MM)</span>
             </div>
             <!-- DD: दिवस -->
-            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/70">
+            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/75">
               <span id="cd-days" class="block font-display text-xl sm:text-2xl font-extrabold text-antique-light">००</span>
-              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">दिवस</span>
+              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">दिवस (DD)</span>
             </div>
             <!-- YY: वर्षे -->
-            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/70">
+            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/75">
               <span id="cd-years" class="block font-display text-xl sm:text-2xl font-extrabold text-antique-light">००</span>
-              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">वर्षे</span>
+              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">वर्षे (YY)</span>
             </div>
             <!-- HH: तास -->
-            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/70">
+            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/75">
               <span id="cd-hours" class="block font-display text-xl sm:text-2xl font-extrabold text-antique-light">००</span>
-              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">तास</span>
+              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">तास (HH)</span>
             </div>
             <!-- MM: मिनिटे -->
-            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/70">
+            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/75">
               <span id="cd-minutes" class="block font-display text-xl sm:text-2xl font-extrabold text-antique-light">००</span>
-              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">मिनिटे</span>
+              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">मिनिटे (MM)</span>
             </div>
             <!-- SS: सेकंद -->
-            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/70">
+            <div class="bg-ivory/10 backdrop-blur-sm rounded-2xl p-2.5 border border-antique/75">
               <span id="cd-seconds" class="block font-display text-xl sm:text-2xl font-extrabold text-antique-light">००</span>
-              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">सेकंद</span>
+              <span class="block text-[11px] sm:text-xs font-bold text-ivory mt-0.5">सेकंद (SS)</span>
             </div>
           </div>
         </div>
 
-        <!-- शाही AI-शैलीतील भारतीय विवाह चित्रकला पॅनेल (Generative Royal Hindu Wedding Artwork) -->
-        <!-- <div class="max-w-3xl mx-auto mb-7 rounded-3xl overflow-hidden border-2 border-antique/70 shadow-gold relative bg-crimson-dark">
-          <canvas id="royal-artwork-canvas" class="w-full h-56 sm:h-72 block"></canvas>
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-crimson-dark/95 via-crimson-dark/60 to-transparent py-3 px-4 flex items-center justify-center gap-3">
+        <!-- मुख्य विवाह चित्रकला पॅनेल (Featured Couple Illustration: hand-in-hand.jpeg + SVG Fallback) -->
+        <div class="max-w-3xl mx-auto mb-7 rounded-3xl overflow-hidden border-2 border-antique/80 shadow-gold relative bg-ivory">
+          <img id="featured-couple-img" src="assets/images/hand-in-hand.jpeg" alt="सस्नेह निमंत्रण — आनकर व ठाकूर (रघुवंशी) परिवार शुभविवाह सोहळा"
+            class="w-full h-60 sm:h-80 object-cover object-center block" />
+          <div class="bg-gradient-to-r from-crimson-dark via-crimson to-crimson-dark py-3 px-4 border-t border-antique/75 flex items-center justify-center gap-2.5">
+            <span class="text-antique text-base">卐</span>
             <span class="font-display text-xs sm:text-sm font-bold text-antique-light tracking-wide">
               सस्नेह निमंत्रण • आनकर व ठाकूर (रघुवंशी) परिवार शुभविवाह सोहळा
             </span>
+            <span class="text-antique text-base">卐</span>
           </div>
-        </div> -->
-
-
-        <!-- Hand-in-hand wedding background image -->
-        <div class="max-w-3xl mx-auto mb-7 rounded-3xl overflow-hidden border-2 border-antique/70 shadow-gold relative bg-crimson-dark">
-
-          <img
-            id="bgImage"
-            src="assets/images/hand-in-hand.jpeg"
-            alt="Hand in hand wedding background"
-            class="absolute inset-0 w-full h-full object-cover"
-          />
-
-          <!-- Dark overlay for text visibility -->
-          <div class="absolute inset-0 bg-crimson-dark/30"></div>
-
-          <!-- Wedding artwork caption -->
-          <div class="relative z-10 w-full h-56 sm:h-72 flex items-end justify-center">
-            <div class="w-full bg-gradient-to-t from-crimson-dark/95 via-crimson-dark/60 to-transparent py-4 px-4 flex items-center justify-center">
-              <span class="font-display text-xs sm:text-sm font-bold text-antique-light tracking-wide text-center">
-                सस्नेह निमंत्रण • आनकर व ठाकूर (रघुवंशी) परिवार शुभविवाह सोहळा
-              </span>
-            </div>
-          </div>
-
         </div>
-
 
         <!-- पारंपारिक निमंत्रण मजकूर -->
         <p class="font-serif text-base sm:text-xl text-charcoal/95 max-w-3xl mx-auto leading-relaxed mb-7">
@@ -501,7 +470,7 @@
         <!-- वधू आणि वर मुख्य नावे -->
         <div class="grid grid-cols-1 md:grid-cols-11 items-center gap-4 max-w-4xl mx-auto my-6">
           <!-- वर -->
-          <div class="md:col-span-5 bg-ivory/95 border-2 border-antique/60 rounded-3xl p-5 sm:p-6 shadow-sm relative">
+          <div class="md:col-span-5 bg-ivory/95 border-2 border-antique/65 rounded-3xl p-5 sm:p-6 shadow-sm relative">
             <span class="inline-block px-3.5 py-0.5 rounded-full bg-crimson text-antique-light text-xs font-bold mb-2">वर</span>
             <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-crimson leading-snug">
               चि. देवेश <span class="text-lg sm:text-xl font-bold text-charcoal">उर्फ लक्ष्मीकांत</span>
@@ -519,7 +488,7 @@
           </div>
 
           <!-- वधू -->
-          <div class="md:col-span-5 bg-ivory/95 border-2 border-antique/60 rounded-3xl p-5 sm:p-6 shadow-sm relative">
+          <div class="md:col-span-5 bg-ivory/95 border-2 border-antique/65 rounded-3xl p-5 sm:p-6 shadow-sm relative">
             <span class="inline-block px-3.5 py-0.5 rounded-full bg-emerald-royal text-antique-light text-xs font-bold mb-2">वधू</span>
             <h2 class="font-display text-xl sm:text-2xl font-extrabold text-crimson leading-snug">
               चि. सौ. का. केतकी पृथ्वीराजसिंग ठाकूर <span class="text-base sm:text-lg font-bold text-charcoal">(रघुवंशी)</span>
@@ -545,25 +514,8 @@
       </div>
     </section>
 
-    <!-- विशेष सूचना पट्टी (आहेर पद्धत बंद) -->
-    <section class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 my-4">
-      <div class="bg-gradient-to-r from-crimson-dark via-crimson to-crimson-dark text-ivory border-2 border-antique rounded-3xl p-5 sm:p-6 shadow-royal flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
-        <div class="w-12 h-12 shrink-0 rounded-full bg-antique text-crimson-dark font-display font-bold text-xl flex items-center justify-center shadow-sm">
-          🙏
-        </div>
-        <div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-antique/25 text-antique-light text-xs font-bold mb-1">
-            विशेष सूचना
-          </span>
-          <p class="font-display text-base sm:text-lg font-bold text-ivory leading-snug">
-            आहेर पद्धत पूर्णतः बंद आहे. कृपया कोणत्याही प्रकारचा आहेर आणू नये. आणलेला आहेर स्वीकारला जाणार नाही.
-          </p>
-        </div>
-      </div>
-    </section>
-
     <!-- =================================================================== -->
-    <!-- वधू-वर सविस्तर परिचय (COUPLE DETAILS WITH SACRED MOTIFS)            -->
+    <!-- वधू-वर सविस्तर परिचय (COUPLE DETAILS)                              -->
     <!-- =================================================================== -->
     <section id="couple" class="relative z-10 py-12 sm:py-16 px-3 sm:px-6 max-w-6xl mx-auto">
       <div class="reveal text-center mb-10">
@@ -575,7 +527,6 @@
         <!-- वर कार्ड -->
         <div class="royal-folio rounded-3xl p-7 sm:p-9 relative overflow-hidden">
           <div class="flex items-center gap-4 mb-5">
-            <!-- मंगल कलश व वर चिन्ह -->
             <div class="w-16 h-16 shrink-0 rounded-full bg-crimson text-antique-light border-2 border-antique flex items-center justify-center font-display text-xl font-bold shadow-sm">
               वर
             </div>
@@ -584,10 +535,10 @@
               <h3 class="font-display text-xl sm:text-2xl font-extrabold text-crimson">चि. देवेश मनोहरराव आनकर</h3>
             </div>
           </div>
-          <div class="space-y-3 font-serif text-base sm:text-lg text-charcoal/95 leading-relaxed border-t border-antique/40 pt-4">
+          <div class="space-y-3 font-serif text-base sm:text-lg text-charcoal/95 leading-relaxed border-t border-antique/45 pt-4">
             <p><strong class="text-crimson">माता-पिता:</strong> सौ. नलिनीताई व श्री. मनोहर शामरावजी आनकर यांचे चिरंजीव</p>
             <p><strong class="text-crimson">आजोबा:</strong> स्व. सदाशिवराव न. भातकुलकर यांचे नातू</p>
-            <p><strong class="text-crimson">निवासस्थान:</strong> रा. अवतार मेहेर बाबा केंद्रा जवळ, खारकर लेआऊट, एम.आय.डी.सी. रोड, अमरावती.</p>
+            <p><strong class="text-crimson">निवासस्थान:</strong> रा. अवतार मेहेर बाबा केंद्राजवळ, खारकर लेआऊट, एम.आय.डी.सी. रोड, अमरावती.</p>
           </div>
         </div>
 
@@ -602,7 +553,7 @@
               <h3 class="font-display text-xl sm:text-2xl font-extrabold text-crimson">चि. सौ. का. केतकी पृथ्वीराजसिंग ठाकूर (रघुवंशी)</h3>
             </div>
           </div>
-          <div class="space-y-3 font-serif text-base sm:text-lg text-charcoal/95 leading-relaxed border-t border-antique/40 pt-4">
+          <div class="space-y-3 font-serif text-base sm:text-lg text-charcoal/95 leading-relaxed border-t border-antique/45 pt-4">
             <p><strong class="text-crimson">माता-पिता:</strong> सौ. अल्पनाताई व श्री. पृथ्वीराजसिंग नरसिंग ठाकूर (रघुवंशी) यांची सुकन्या</p>
             <p><strong class="text-crimson">आजोबा:</strong> स्व. डॉ. नरसिंग उमेदसिंग ठाकूर (रघुवंशी) यांची नात</p>
             <p><strong class="text-crimson">निवासस्थान:</strong> रघुवंश निवास, भेरडे लेआऊट, साईनगर, जि. अमरावती.</p>
@@ -644,10 +595,9 @@
         <!-- १. मेहंदी सोहळा -->
         <div class="royal-folio rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <!-- AI-शैली मेहंदी कलाकृती बॅनर -->
             <div class="h-32 rounded-2xl mb-4 bg-gradient-to-br from-emerald-royal to-emerald-950 border border-antique/60 flex flex-col items-center justify-center p-3 text-center relative overflow-hidden">
               <svg class="w-14 h-14 text-antique-light/90 mb-1" viewBox="0 0 64 64" fill="none">
-                <path d="M32 8 C22 18, 16 30, 32 54 C48 30, 42 18, 32 8 Z" stroke="currentColor" stroke-width="2" fill="#E2B842" fill-opacity="0.2"/>
+                <path d="M32 8 C22 18, 16 30, 32 54 C48 30, 42 18, 32 8 Z" stroke="currentColor" stroke-width="2" fill="#E6C252" fill-opacity="0.2"/>
                 <circle cx="32" cy="30" r="6" stroke="currentColor" stroke-width="1.8"/>
                 <path d="M24 40 Q32 34 40 40" stroke="currentColor" stroke-width="1.6"/>
               </svg>
@@ -656,7 +606,7 @@
             <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-royal/15 text-emerald-royal text-xs font-bold mb-2">
               मांगलिक सोहळा १
             </span>
-            <h3 class="font-display text-2xl font-extrabold text-crimson mb-2">मेहंदी</h3>
+            <h3 class="font-display text-2xl font-extrabold text-crimson mb-2">मेहंदी सोहळा</h3>
             <p class="font-display text-sm sm:text-base font-bold text-charcoal mb-2">
               🗓️ रविवार, २४ जानेवारी २०२७ • सायंकाळी ४:०० वा.
             </p>
@@ -669,7 +619,6 @@
         <!-- २. हळद सोहळा -->
         <div class="royal-folio rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <!-- AI-शैली हळद कलश कलाकृती बॅनर -->
             <div class="h-32 rounded-2xl mb-4 bg-gradient-to-br from-amber-500 via-marigold to-amber-700 border border-antique/60 flex flex-col items-center justify-center p-3 text-center relative overflow-hidden">
               <svg class="w-14 h-14 text-ivory mb-1" viewBox="0 0 64 64" fill="none">
                 <path d="M24 22 H40 L44 34 C45 44, 39 52, 32 52 C25 52, 19 44, 20 34 Z" stroke="currentColor" stroke-width="2.2" fill="#FFFDF8" fill-opacity="0.25"/>
@@ -681,7 +630,7 @@
             <span class="inline-block px-3 py-0.5 rounded-full bg-marigold/15 text-marigold text-xs font-bold mb-2">
               मांगलिक सोहळा २
             </span>
-            <h3 class="font-display text-2xl font-extrabold text-crimson mb-2">हळद</h3>
+            <h3 class="font-display text-2xl font-extrabold text-crimson mb-2">हळद सोहळा</h3>
             <p class="font-display text-sm sm:text-base font-bold text-charcoal mb-2">
               🗓️ सोमवार, २५ जानेवारी २०२७ • सकाळी १०:०० वा.
             </p>
@@ -694,12 +643,11 @@
         <!-- ३. शुभविवाह सोहळा -->
         <div class="royal-folio rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <!-- AI-शैली सप्तपदी अग्निकुंड कलाकृती बॅनर -->
             <div class="h-32 rounded-2xl mb-4 bg-gradient-to-br from-crimson to-crimson-dark border border-antique/60 flex flex-col items-center justify-center p-3 text-center relative overflow-hidden">
               <svg class="w-14 h-14 text-antique-light mb-1" viewBox="0 0 64 64" fill="none">
-                <path d="M32 12 C38 22, 42 28, 32 38 C22 28, 26 22, 32 12 Z" fill="#E67E22" stroke="#F7E7B4" stroke-width="1.5"/>
-                <rect x="18" y="38" width="28" height="6" rx="2" fill="#E2B842"/>
-                <rect x="14" y="44" width="36" height="7" rx="2" fill="#C89B2B"/>
+                <path d="M32 12 C38 22, 42 28, 32 38 C22 28, 26 22, 32 12 Z" fill="#E67E22" stroke="#F9EBB2" stroke-width="1.5"/>
+                <rect x="18" y="38" width="28" height="6" rx="2" fill="#E6C252"/>
+                <rect x="14" y="44" width="36" height="7" rx="2" fill="#D4AF37"/>
               </svg>
               <span class="font-display text-xs font-bold text-antique-light">शुभमंगल सावधान • सप्तपदी</span>
             </div>
@@ -727,8 +675,8 @@
         <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-crimson">विवाह स्थळ</h2>
       </div>
 
-      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-        <div class="lg:col-span-7 royal-folio rounded-3xl p-7 sm:p-10 flex flex-col justify-between">
+      <div class="reveal flex justify-center">
+        <div class="w-full max-w-2xl royal-folio rounded-3xl p-7 sm:p-10 flex flex-col justify-between items-center text-center">
           <div>
             <span class="inline-block px-3.5 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-bold mb-3">
               अमरावती, महाराष्ट्र
@@ -743,50 +691,22 @@
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-wrap items-center justify-center gap-3">
             <a href="https://maps.google.com/?q=Chintamani+Lawns+and+Palace+Amravati" target="_blank" rel="noopener noreferrer"
               class="px-6 py-3 rounded-full bg-crimson hover:bg-crimson-dark text-ivory text-xs sm:text-sm font-bold transition shadow-sm">
               🗺️ गुगल मॅपवर मार्ग पहा
             </a>
             <button type="button" id="copy-address-btn"
-              class="px-5 py-3 rounded-full bg-ivory hover:bg-antique/20 text-charcoal border border-antique/60 text-xs sm:text-sm font-bold transition cursor-pointer">
+              class="px-5 py-3 rounded-full bg-ivory hover:bg-antique/20 text-charcoal border border-antique/65 text-xs sm:text-sm font-bold transition cursor-pointer">
               📋 पत्ता कॉपी करा
             </button>
           </div>
-        </div>
-
-        <!-- दिशादर्शक QR कोड -->
-        <div class="lg:col-span-5 bg-gradient-to-br from-crimson to-crimson-dark text-ivory border-2 border-antique rounded-3xl p-7 sm:p-9 shadow-royal flex flex-col items-center justify-center text-center">
-          <span class="text-xs font-bold text-antique-light mb-1">दिशादर्शक सुविधा</span>
-          <h3 class="font-display text-xl sm:text-2xl font-bold text-ivory mb-4">विवाह स्थळ QR कोड</h3>
-          <div class="bg-ivory p-4 rounded-2xl border-2 border-antique shadow-gold mb-4">
-            <svg class="w-36 h-36 text-crimson" viewBox="0 0 120 120" fill="none">
-              <rect width="120" height="120" rx="8" fill="#FFFDF8"/>
-              <rect x="12" y="12" width="28" height="28" rx="4" stroke="#7A1622" stroke-width="4"/>
-              <rect x="19" y="19" width="14" height="14" rx="2" fill="#7A1622"/>
-              <rect x="80" y="12" width="28" height="28" rx="4" stroke="#7A1622" stroke-width="4"/>
-              <rect x="87" y="19" width="14" height="14" rx="2" fill="#7A1622"/>
-              <rect x="12" y="80" width="28" height="28" rx="4" stroke="#7A1622" stroke-width="4"/>
-              <rect x="19" y="87" width="14" height="14" rx="2" fill="#7A1622"/>
-              <rect x="48" y="48" width="24" height="24" rx="4" fill="#7A1622"/>
-              <text x="60" y="64" text-anchor="middle" fill="#F7E7B4" font-size="12" font-weight="bold">ॐ</text>
-              <rect x="48" y="14" width="6" height="6" fill="#C89B2B"/>
-              <rect x="62" y="14" width="6" height="14" fill="#7A1622"/>
-              <rect x="14" y="52" width="14" height="6" fill="#C89B2B"/>
-              <rect x="84" y="52" width="10" height="10" fill="#7A1622"/>
-              <rect x="52" y="84" width="16" height="6" fill="#7A1622"/>
-              <rect x="76" y="86" width="12" height="12" fill="#C89B2B"/>
-            </svg>
-          </div>
-          <p class="font-serif text-sm text-ivory/90">
-            चिंतामणी लॉन्स अँड पॅलेस, अमरावती येथे पोहोचण्यासाठी दिशादर्शक QR कोड
-          </p>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- संपूर्ण आनकर परिवार व निमंत्रक विभाग (EXACT ALIGNMENT PRESERVED)    -->
+    <!-- संपूर्ण आनकर परिवार व निमंत्रक विभाग (EXACT ALIGNMENT & ORDER)      -->
     <!-- =================================================================== -->
     <section id="parivar" class="relative z-10 py-12 sm:py-16 px-3 sm:px-6 max-w-6xl mx-auto">
       <div class="reveal text-center mb-10">
@@ -797,7 +717,7 @@
       <div class="reveal grid grid-cols-1 lg:grid-cols-2 gap-7 mb-7">
         <!-- आपले कृपाभिलाषी व आपले विनीत (अचूक मध्य, डावी, उजवी व तळाशी मध्य मांडणी) -->
         <div class="royal-folio rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
-          <!-- मध्यभागी (Center Aligned) -->
+          <!-- मध्यभागी (Middle Center Aligned) -->
           <div class="text-center mb-5">
             <span class="inline-block px-4 py-1 rounded-full bg-crimson text-antique-light font-display font-bold text-sm mb-2">
               आपले कृपाभिलाषी
@@ -810,7 +730,7 @@
             </span>
           </div>
 
-          <!-- डावी व उजवी बाजू (Left & Right Aligned Columns) -->
+          <!-- डावी व उजवी बाजू (Left & Right Side Aligned Columns in Exact Serial Order) -->
           <div class="grid grid-cols-2 gap-x-3 sm:gap-x-6 font-serif text-xs sm:text-base text-charcoal/95 my-2">
             <!-- डावी बाजू (Left Side Alignment) -->
             <div class="text-left space-y-2">
@@ -832,7 +752,7 @@
             </div>
           </div>
 
-          <!-- तळाशी मध्यभागी (Bottom Center Alignment) -->
+          <!-- तळाशी मध्यभागी (Bottom Middle Center Alignment) -->
           <div class="text-center mt-5 pt-4 border-t border-antique/45">
             <p class="font-display text-sm sm:text-base font-extrabold text-crimson">
               चि. नरेश, महेश, सोम, यश, देवांश, तेजस व समस्त आनकर परिवार.
@@ -897,142 +817,7 @@
     <!-- =================================================================== -->
     <section id="rsvp" class="relative z-10 py-12 sm:py-16 px-3 sm:px-6 max-w-4xl mx-auto">
       <div class="reveal text-center mb-8">
-        <p class="text-xs sm:text-sm font-bold text-antique-dark mb-1">॥ आपली उपस्थिती आमच्यासाठी मोलाची आहे ॥</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-crimson">आगमन नोंदणी</h2>
-        <p class="font-serif text-base sm:text-lg text-charcoal/85 mt-1">
-          (डिजिटल पास आवश्यकता नाही — कृपया फक्त आपले नाव व उपस्थितीची नोंद करावी)
-        </p>
-      </div>
-
-      <div class="reveal royal-folio rounded-[2rem] p-6 sm:p-10">
-        <form id="rsvp-form" class="space-y-6">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <label for="guest-name" class="block font-display text-xs sm:text-sm font-bold text-crimson mb-1.5">
-                आपले शुभ नाव *
-              </label>
-              <input type="text" id="guest-name" required placeholder="उदा. श्री. राजेश देशमुख"
-                class="parchment-input w-full px-4 py-3 text-sm sm:text-base font-serif" />
-            </div>
-
-            <div>
-              <label for="guest-contact" class="block font-display text-xs sm:text-sm font-bold text-crimson mb-1.5">
-                मोबाईल / व्हॉट्सॲप क्रमांक *
-              </label>
-              <input type="text" id="guest-contact" required placeholder="उदा. ९८२२० १२३४५"
-                class="parchment-input w-full px-4 py-3 text-sm sm:text-base font-serif" />
-            </div>
-          </div>
-
-          <!-- उपस्थिती निवड -->
-          <div>
-            <label class="block font-display text-xs sm:text-sm font-bold text-crimson mb-2">
-              आपण सोहळ्यास उपस्थित राहणार का? *
-            </label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="cursor-pointer">
-                <input type="radio" name="attending" value="सहकुटुंब आनंदाने उपस्थित राहणार" checked class="peer sr-only" />
-                <div class="text-center py-3 px-4 rounded-2xl border border-antique/60 bg-ivory/80 peer-checked:bg-crimson peer-checked:text-ivory peer-checked:border-crimson text-xs sm:text-sm font-bold transition shadow-sm">
-                  🌸 होय, सहकुटुंब उपस्थित राहणार
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="attending" value="शुभाशीर्वाद पाठवत आहोत" class="peer sr-only" />
-                <div class="text-center py-3 px-4 rounded-2xl border border-antique/60 bg-ivory/80 peer-checked:bg-crimson-dark peer-checked:text-ivory peer-checked:border-crimson-dark text-xs sm:text-sm font-bold transition shadow-sm">
-                  🙏 शुभाशीर्वाद पाठवत आहोत
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- निवडक सोहळे -->
-          <div>
-            <label class="block font-display text-xs sm:text-sm font-bold text-crimson mb-2">
-              आपण कोणत्या सोहळ्यांना उपस्थित राहणार आहात?
-            </label>
-            <div class="flex flex-wrap gap-2.5">
-              <label class="cursor-pointer">
-                <input type="checkbox" name="ceremony" value="मेहंदी (२४ जानेवारी)" class="peer sr-only" />
-                <span class="inline-block px-4 py-2 rounded-full border border-antique/60 bg-ivory peer-checked:bg-emerald-royal peer-checked:text-ivory text-xs sm:text-sm font-bold transition">
-                  मेहंदी (२४ जानेवारी)
-                </span>
-              </label>
-              <label class="cursor-pointer">
-                <input type="checkbox" name="ceremony" value="हळद (२५ जानेवारी)" class="peer sr-only" />
-                <span class="inline-block px-4 py-2 rounded-full border border-antique/60 bg-ivory peer-checked:bg-marigold peer-checked:text-ivory text-xs sm:text-sm font-bold transition">
-                  हळद (२५ जानेवारी)
-                </span>
-              </label>
-              <label class="cursor-pointer">
-                <input type="checkbox" name="ceremony" value="शुभविवाह (२६ जानेवारी)" checked class="peer sr-only" />
-                <span class="inline-block px-4 py-2 rounded-full border border-antique/60 bg-ivory peer-checked:bg-crimson peer-checked:text-ivory text-xs sm:text-sm font-bold transition">
-                  शुभविवाह मुहूर्त (२६ जानेवारी)
-                </span>
-              </label>
-            </div>
-          </div>
-
-          <div class="pt-2 text-center">
-            <button type="submit" id="rsvp-submit-btn"
-              class="w-full sm:w-auto px-10 py-3.5 rounded-full bg-gradient-to-r from-crimson-dark via-crimson to-crimson-dark hover:brightness-110 text-antique-light border border-antique font-display font-bold text-sm sm:text-base shadow-royal transition transform hover:-translate-y-0.5 cursor-pointer">
-              आगमन नोंदणी पूर्ण करा ✦
-            </button>
-          </div>
-        </form>
-
-        <!-- नोंदणी पूर्ण झाल्यानंतरचा कृतज्ञता संदेश -->
-        <div id="rsvp-thankyou" class="hidden text-center py-4">
-          <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-emerald-royal/15 border border-emerald-royal/40 flex items-center justify-center text-2xl">
-            🌸
-          </div>
-          <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-crimson mb-2">
-            मनःपूर्वक धन्यवाद, <span id="thankyou-guest-name">अतिथी</span>!
-          </h3>
-          <p class="font-serif text-lg text-charcoal/90 max-w-xl mx-auto mb-5">
-            आपली उपस्थिती नोंदवली गेली आहे. मंगळवार, २६ जानेवारी २०२७ रोजी चिंतामणी लॉन्स अँड पॅलेस, अमरावती येथे आपले सहर्ष स्वागत!
-          </p>
-          <button type="button" id="reset-rsvp-btn" class="text-xs sm:text-sm font-bold text-crimson underline hover:text-crimson-dark cursor-pointer">
-            दुसरी नोंदणी करा
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- ६. शुभाशीर्वाद कट्टा (ROYAL SCROLL BLESSINGS -> GOOGLE FORM 2)      -->
-    <!-- =================================================================== -->
-    <section id="blessings" class="relative z-10 py-12 sm:py-16 px-3 sm:px-6 max-w-6xl mx-auto">
-      <div class="reveal text-center mb-8">
-        <p class="text-xs sm:text-sm font-bold text-antique-dark mb-1">॥ वधू-वरांस शुभाशीर्वाद ॥</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-crimson">शुभाशीर्वाद कट्टा</h2>
-        <p class="font-serif text-base sm:text-lg text-charcoal/85 max-w-2xl mx-auto mt-1">
-          चि. देवेश व चि. सौ. का. केतकी यांच्या भावी सहजीवनासाठी आपले प्रेमळ शुभाशीर्वाद येथे अर्पण करा.
-        </p>
-      </div>
-
-      <!-- शुभाशीर्वाद सुवर्ण पत्रिका फॉर्म -->
-      <div class="reveal max-w-2xl mx-auto royal-folio rounded-3xl p-6 sm:p-8 mb-10">
-        <form id="blessing-form" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input type="text" id="blessing-author" required placeholder="आपले शुभ नाव (उदा. काका व काकू)"
-              class="parchment-input w-full px-4 py-3 text-sm font-serif" />
-            <input type="text" id="blessing-relation" placeholder="नाते / गाव (उदा. स्नेही, अमरावती)"
-              class="parchment-input w-full px-4 py-3 text-sm font-serif" />
-          </div>
-          <textarea id="blessing-text" rows="3" required placeholder="वधू-वरांसाठी आपला शुभाशीर्वाद संदेश लिहा..."
-            class="parchment-input w-full px-4 py-3 text-sm font-serif"></textarea>
-          <div class="flex justify-end">
-            <button type="submit" id="blessing-submit-btn"
-              class="px-7 py-3 rounded-full bg-crimson hover:bg-crimson-dark text-antique-light border border-antique text-xs sm:text-sm font-display font-bold transition shadow-sm cursor-pointer">
-              शुभाशीर्वाद अर्पण करा ✦
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- शुभाशीर्वाद कार्ड्स -->
-      <div id="blessings-grid" class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- जावास्क्रिप्टद्वारे भरले जाईल -->
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-crimson">॥ आपली उपस्थिती आमच्यासाठी मोलाची आहे ॥</h2>
       </div>
     </section>
 
@@ -1043,7 +828,7 @@
       <div class="max-w-3xl mx-auto">
         <p class="font-display text-antique-light text-base sm:text-lg mb-2">॥ शुभं भवतु • मंगलमयी शुभेच्छा ॥</p>
         <h3 class="font-display text-2xl sm:text-3xl font-extrabold mb-2">
-          चि. देवेश आणि चि. सौ. का. केतकी ठाकूर (रघुवंशी)
+          चि. देवेश आनकर आणि चि. सौ. का. केतकी ठाकूर (रघुवंशी)
         </h3>
         <p class="font-serif text-base sm:text-lg text-ivory/90 mb-4">
           मंगळवार, दिनांक २६ जानेवारी २०२७ • चिंतामणी लॉन्स अँड पॅलेस, अमरावती
@@ -1058,67 +843,215 @@
     </footer>
   </div>
 
-  <!-- गुगल फॉर्म संकलनासाठी अदृश्य आयफ्रेम (Hidden Iframe for Silent Google Form Submission) -->
-  <iframe name="hidden_gform_iframe" id="hidden_gform_iframe" class="hidden" title="Google Form Target"></iframe>
-
   <!-- ===================================================================== -->
-  <!-- जावास्क्रिप्ट (3D CARD OPENING, ROSE PETALS ENGINE, ARTWORK & FORMS)    -->
+  <!-- जावास्क्रिप्ट (3D CARD OPENING, ROSE PETALS, AUDIO & GOOGLE FORMS)     -->
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
-    // दोन स्वतंत्र गुगल फॉर्म कॉन्फिगरेशन (TWO SEPARATE GOOGLE FORMS CONFIG)
+    // १. पारंपारिक भारतीय वर-वधू SVG फॉलबॅक (hand-in-hand.jpeg उपलब्ध नसल्यास)
     // =========================================================================
-    const GOOGLE_FORM_CONFIG = {
-      // १. आगमन नोंदणी (RSVP Google Form)
-      rsvp: {
-        enabled: true,
-        actionUrl: 'https://docs.google.com/forms/d/e/YOUR_RSVP_FORM_ID/formResponse',
-        entries: {
-          name: 'entry.100000001',
-          contact: 'entry.100000002',
-          attending: 'entry.100000003',
-          ceremonies: 'entry.100000004'
-        }
-      },
-      // २. शुभाशीर्वाद कट्टा व्यवस्थापन (Separate Blessings Google Form)
-      blessings: {
-        enabled: true,
-        actionUrl: 'https://docs.google.com/forms/d/e/YOUR_BLESSINGS_FORM_ID/formResponse',
-        entries: {
-          author: 'entry.200000001',
-          relation: 'entry.200000002',
-          message: 'entry.200000003'
-        }
-      }
-    };
+    const COUPLE_ILLUSTRATION_FALLBACK = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFDF8"/>
+            <stop offset="100%" stop-color="#F7EAD2"/>
+          </linearGradient>
+          <radialGradient id="halo" cx="50%" cy="46%" r="36%">
+            <stop offset="0%" stop-color="#F9EBB2" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="420" fill="url(#bg)"/>
+        <circle cx="400" cy="195" r="165" fill="url(#halo)"/>
+        <circle cx="400" cy="195" r="128" fill="none" stroke="#D4AF37" stroke-width="2" stroke-dasharray="6 4"/>
+        <!-- झेंडू फुलांचे तोरण (Marigold Garlands) -->
+        <path d="M40 20 Q220 130 400 28 Q580 130 760 20" fill="none" stroke="#E67E22" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 12"/>
+        <path d="M185 78 V255 M615 78 V255" stroke="#E67E22" stroke-width="11" stroke-linecap="round" stroke-dasharray="2 13"/>
+        <path d="M185 262 L185 278 M615 262 L615 278" stroke="#185432" stroke-width="6" stroke-linecap="round"/>
+        <!-- मंगल कलश (Sacred Kalash) -->
+        <ellipse cx="645" cy="335" rx="26" ry="30" fill="#B85D19" stroke="#6B0F1A" stroke-width="2.5"/>
+        <path d="M622 308 L610 292 M645 304 L645 286 M668 308 L680 292" stroke="#185432" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="645" cy="303" r="12" fill="#6D4C41"/>
+        <!-- शाही आसन गालिचा -->
+        <rect x="235" y="366" width="330" height="22" rx="6" fill="#6B0F1A" stroke="#D4AF37" stroke-width="2.5"/>
+        <!-- वधू (डावीकडे - लाल व सुवर्ण साडी) -->
+        <circle cx="342" cy="128" r="24" fill="#E8A87C"/>
+        <path d="M318 126 C318 102, 366 102, 366 126" fill="#2A1E1A"/>
+        <circle cx="342" cy="120" r="3" fill="#6B0F1A"/>
+        <path d="M314 162 L370 162 L386 364 L300 364 Z" fill="#881624" stroke="#D4AF37" stroke-width="2.5"/>
+        <path d="M320 164 L366 362" stroke="#F9EBB2" stroke-width="4"/>
+        <!-- वर (उजवीकडे - सुवर्ण शेरवानी व फेटा) -->
+        <circle cx="458" cy="116" r="24" fill="#E29E72"/>
+        <path d="M432 108 C432 82, 486 82, 484 108 Z" fill="#6B0F1A" stroke="#D4AF37" stroke-width="2"/>
+        <path d="M424 150 L492 150 L500 315 L418 315 Z" fill="#F9EBB2" stroke="#D4AF37" stroke-width="2.5"/>
+        <rect x="426" y="315" width="26" height="49" fill="#FFFDF8" stroke="#D4AF37" stroke-width="1.5"/>
+        <rect x="464" y="315" width="26" height="49" fill="#FFFDF8" stroke="#D4AF37" stroke-width="1.5"/>
+        <!-- हात धरलेले (Hand-in-hand) -->
+        <path d="M368 205 Q400 245 426 205" fill="none" stroke="#E29E72" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="400" cy="233" r="8" fill="#D4AF37"/>
+      </svg>
+    `);
 
-    function submitToGoogleForm(formConfig, payloadMap) {
-      if (!formConfig || !formConfig.enabled || formConfig.actionUrl.includes('YOUR_')) {
-        console.info('Google Form Ready Payload:', payloadMap);
-        return;
-      }
-      const tempForm = document.createElement('form');
-      tempForm.method = 'POST';
-      tempForm.action = formConfig.actionUrl;
-      tempForm.target = 'hidden_gform_iframe';
-      tempForm.style.display = 'none';
-
-      Object.entries(payloadMap).forEach(([entryKey, value]) => {
-        if (!entryKey) return;
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = entryKey;
-        input.value = value;
-        tempForm.appendChild(input);
+    function attachCoupleImageFallbacks() {
+      ['featured-couple-img', 'bg-watermark-img'].forEach(id => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = COUPLE_ILLUSTRATION_FALLBACK;
+        };
       });
-
-      document.body.appendChild(tempForm);
-      tempForm.submit();
-      setTimeout(() => document.body.removeChild(tempForm), 1500);
     }
 
+    
+
     // =========================================================================
-    // गुलाब पाकळ्या व झेंडू फुलांचा ३D वर्षाव व स्फोट (ROSE PETALS & MARIGOLD)
+    // ३. विवाह मंगल संगीत (Audio-track.mp3 + Indian Flute/Shehnai/Tanpura Synth)
+    // =========================================================================
+    const weddingAudioEl = document.getElementById('wedding-audio-el');
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let useSynthFallback = false;
+    let synthInterval = null;
+    let masterGain = null;
+
+    function startIndianWeddingSynth() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        if (!masterGain) {
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+
+          // तंबोरा सुस्वर बेस (Sa - Pa - Sa Drone)
+          [130.81, 196.00, 261.63].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+            osc.type = idx === 1 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(480, audioCtx.currentTime);
+            g.gain.setValueAtTime(0.18, audioCtx.currentTime);
+            osc.connect(filter);
+            filter.connect(g);
+            g.connect(masterGain);
+            osc.start();
+          });
+        } else {
+          masterGain.gain.setTargetAtTime(0.08, audioCtx.currentTime, 0.25);
+        }
+
+        // बासरी व शहनाई मंगल धून (Raga Yaman / Bhupali Wedding Melody)
+        const ragaNotes = [
+          523.25, 587.33, 659.25, 783.99, 880.00, 1046.50,
+          880.00, 783.99, 659.25, 587.33, 659.25, 523.25
+        ];
+        let step = 0;
+
+        if (synthInterval) clearInterval(synthInterval);
+        synthInterval = setInterval(() => {
+          if (!isMusicPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const noteFreq = ragaNotes[step % ragaNotes.length];
+          step++;
+
+          const fluteOsc = audioCtx.createOscillator();
+          const fluteGain = audioCtx.createGain();
+          const fluteFilter = audioCtx.createBiquadFilter();
+
+          fluteOsc.type = 'sine';
+          fluteOsc.frequency.setValueAtTime(noteFreq, now);
+          fluteFilter.type = 'lowpass';
+          fluteFilter.frequency.setValueAtTime(1400, now);
+
+          fluteGain.gain.setValueAtTime(0.001, now);
+          fluteGain.gain.exponentialRampToValueAtTime(0.32, now + 0.12);
+          fluteGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+
+          fluteOsc.connect(fluteFilter);
+          fluteFilter.connect(fluteGain);
+          fluteGain.connect(masterGain);
+
+          fluteOsc.start(now);
+          fluteOsc.stop(now + 0.75);
+        }, 780);
+      } catch (err) {
+        // शांतपणे पुढे जाणे
+      }
+    }
+
+    function stopIndianWeddingSynth() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+      }
+    }
+
+    function updateAudioButtonUI() {
+      const icon = document.getElementById('audio-icon');
+      const label = document.getElementById('audio-label');
+      if (isMusicPlaying) {
+        icon.textContent = '🔊';
+        label.textContent = 'संगीत चालू';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'मंगल संगीत';
+      }
+    }
+
+    function startWeddingAudioTrack() {
+      if (isMusicPlaying) return;
+      isMusicPlaying = true;
+      updateAudioButtonUI();
+
+      if (!useSynthFallback && weddingAudioEl) {
+        weddingAudioEl.volume = 0.75;
+        const playPromise = weddingAudioEl.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            useSynthFallback = true;
+            startIndianWeddingSynth();
+          });
+        }
+      } else {
+        startIndianWeddingSynth();
+      }
+    }
+
+    function stopWeddingAudioTrack() {
+      isMusicPlaying = false;
+      updateAudioButtonUI();
+      if (weddingAudioEl && !weddingAudioEl.paused) {
+        weddingAudioEl.pause();
+      }
+      stopIndianWeddingSynth();
+    }
+
+    weddingAudioEl.addEventListener('error', () => {
+      useSynthFallback = true;
+      if (isMusicPlaying) startIndianWeddingSynth();
+    });
+
+    document.getElementById('audio-toggle').addEventListener('click', () => {
+      if (isMusicPlaying) {
+        stopWeddingAudioTrack();
+        showToast('🔇 मंगल संगीत थांबवले आहे');
+      } else {
+        startWeddingAudioTrack();
+        showToast('🎶 मंगल बासरी व शहनाई संगीत सुरू झाले आहे');
+      }
+    });
+
+    // =========================================================================
+    // ४. गुलाब पाकळ्या व झेंडू फुलांचा ३D वर्षाव व स्फोट (ROSE PETALS ENGINE)
     // =========================================================================
     const petalsCanvas = document.getElementById('petals-canvas');
     const pCtx = petalsCanvas.getContext('2d');
@@ -1133,37 +1066,35 @@
     resizePetalsCanvas();
 
     const petalPalettes = [
-      { main: '#B71C2B', highlight: '#E53935', type: 'rose' },     // गडद लाल गुलाब पाकळी
-      { main: '#D81B60', highlight: '#F06292', type: 'rose' },     // गुलाबी पाकळी
-      { main: '#880E4F', highlight: '#AD1457', type: 'rose' },     // मखमली गुलाब पाकळी
-      { main: '#F39C12', highlight: '#F1C40F', type: 'marigold' }, // पिवळा झेंडू
-      { main: '#E67E22', highlight: '#F5B041', type: 'marigold' }  // भगवा झेंडू
+      { main: '#B71C2B', highlight: '#E53935', type: 'rose' },
+      { main: '#D81B60', highlight: '#F06292', type: 'rose' },
+      { main: '#880E4F', highlight: '#AD1457', type: 'rose' },
+      { main: '#F39C12', highlight: '#F1C40F', type: 'marigold' },
+      { main: '#E67E22', highlight: '#F5B041', type: 'marigold' }
     ];
 
     function createPetal(x, y, isBurst = false) {
       const palette = petalPalettes[Math.floor(Math.random() * petalPalettes.length)];
       const angle = Math.random() * Math.PI * 2;
-      const burstSpeed = isBurst ? (4 + Math.random() * 11) : 0;
+      const burstSpeed = isBurst ? (4.5 + Math.random() * 11.5) : 0;
 
       return {
         x: x !== undefined ? x : Math.random() * petalsCanvas.width,
         y: y !== undefined ? y : -20 - Math.random() * 60,
         vx: isBurst ? Math.cos(angle) * burstSpeed : (Math.random() - 0.5) * 1.4,
-        vy: isBurst ? Math.sin(angle) * burstSpeed - 2.5 : (1.2 + Math.random() * 2.1),
-        size: 7 + Math.random() * 8,
+        vy: isBurst ? Math.sin(angle) * burstSpeed - 2.6 : (1.2 + Math.random() * 2.1),
+        size: 7 + Math.random() * 8.5,
         rotation: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.08,
         flip: Math.random() * Math.PI,
         flipSpeed: 0.03 + Math.random() * 0.05,
         swayPhase: Math.random() * Math.PI * 2,
         palette,
-        isBurst,
-        life: 1.0
+        isBurst
       };
     }
 
-    // केंद्रस्थानी गुलाब पाकळ्यांचा स्फोट (Rose Petal Explosion on Touch)
-    function triggerPetalExplosion(originX, originY, count = 130) {
+    function triggerPetalExplosion(originX, originY, count = 140) {
       for (let i = 0; i < count; i++) {
         petals.push(createPetal(originX, originY, true));
       }
@@ -1177,7 +1108,6 @@
       pCtx.scale(1, scaleY);
 
       if (p.palette.type === 'rose') {
-        // गुलाबाची हृदय-आकाराची नैसर्गिक पाकळी
         const grad = pCtx.createRadialGradient(0, -p.size * 0.2, 1, 0, 0, p.size);
         grad.addColorStop(0, p.palette.highlight);
         grad.addColorStop(1, p.palette.main);
@@ -1188,7 +1118,6 @@
         pCtx.bezierCurveTo(p.size * 0.9, -p.size * 0.8, p.size, p.size * 0.2, 0, p.size * 0.6);
         pCtx.fill();
       } else {
-        // झेंडूच्या फुलाची पाकळी
         pCtx.fillStyle = p.palette.main;
         pCtx.beginPath();
         pCtx.ellipse(0, 0, p.size * 0.45, p.size * 0.85, 0, 0, Math.PI * 2);
@@ -1205,7 +1134,6 @@
     function animatePetalsLoop() {
       pCtx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
 
-      // पत्रिका उघडल्यानंतर सतत मंद गुलाब पाकळ्यांचा वर्षाव
       if (continuousShower && petals.length < 75 && Math.random() < 0.35) {
         petals.push(createPetal(Math.random() * petalsCanvas.width, -15, false));
       }
@@ -1218,7 +1146,7 @@
 
         if (p.isBurst) {
           p.vx *= 0.96;
-          p.vy += 0.14; // गुरुत्वाकर्षण
+          p.vy += 0.14;
         } else {
           p.x += Math.sin(p.swayPhase) * 0.9;
         }
@@ -1238,10 +1166,9 @@
     animatePetalsLoop();
 
     // =========================================================================
-    // ३D बंद पत्रिका उघडणे व बंद करणे (INTERACTIVE 3D ENVELOPE OPENING)
+    // ५. ३D बंद पत्रिका उघडणे व बंद करणे (3D ENVELOPE OPEN / CLOSE)
     // =========================================================================
     const envelopeOverlay = document.getElementById('closed-envelope-overlay');
-    const centerTrigger = document.getElementById('envelope-center-trigger');
     const closeCardBtn = document.getElementById('close-card-btn');
     const showerBtn = document.getElementById('shower-btn');
 
@@ -1251,15 +1178,15 @@
       const clickX = e && e.clientX ? e.clientX : window.innerWidth / 2;
       const clickY = e && e.clientY ? e.clientY : window.innerHeight / 2;
 
-      // १. गुलाब पाकळ्या व झेंडू फुलांचा भव्य स्फोट
-      triggerPetalExplosion(clickX, clickY, 150);
+      // गुलाब पाकळ्या व झेंडू फुलांचा भव्य स्फोट
+      triggerPetalExplosion(clickX, clickY, 155);
 
-      // २. ३D दारे उघडणे
+      // ३D दारे उघडणे
       envelopeOverlay.classList.add('envelope-open');
       continuousShower = true;
 
-      // ३. मंगल नाद चालू करा
-      toggleAudioTrack();
+      // मंगल संगीत सुरू करणे
+      startWeddingAudioTrack();
 
       setTimeout(() => {
         envelopeOverlay.style.pointerEvents = 'none';
@@ -1273,139 +1200,22 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    centerTrigger.addEventListener('click', openInvitationCard);
-    centerTrigger.addEventListener('keydown', (e) => {
+    envelopeOverlay.addEventListener('click', openInvitationCard);
+    envelopeOverlay.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openInvitationCard();
       }
     });
-    envelopeOverlay.addEventListener('click', (e) => {
-      if (!envelopeOverlay.classList.contains('envelope-open')) {
-        openInvitationCard(e);
-      }
-    });
 
     closeCardBtn.addEventListener('click', closeInvitationCard);
     showerBtn.addEventListener('click', () => {
-      triggerPetalExplosion(window.innerWidth / 2, window.innerHeight * 0.25, 110);
+      triggerPetalExplosion(window.innerWidth / 2, window.innerHeight * 0.25, 115);
       showToast('🌹 वधू-वरांवर मंगल पुष्पवृष्टी केली गेली!');
     });
 
     // =========================================================================
-    // शाही भारतीय विवाह चित्रकला कॅनव्हास (AI-STYLE ROYAL WEDDING ARTWORK)
-    // =========================================================================
-    function renderRoyalWeddingArtwork() {
-      const canvas = document.getElementById('royal-artwork-canvas');
-      if (!canvas) return;
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-
-      const w = rect.width;
-      const h = rect.height;
-
-      // शाही संध्याकाळचे आकाश (Royal Crimson & Gold Sunset Sky)
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-      skyGrad.addColorStop(0, '#3D070E');
-      skyGrad.addColorStop(0.45, '#7A1622');
-      skyGrad.addColorStop(0.85, '#C86D1F');
-      skyGrad.addColorStop(1, '#E2B842');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      // तेजस्वी सुवर्ण मंडला सूर्य (Glowing Golden Mandala Halo)
-      const cx = w / 2;
-      const cy = h * 0.46;
-      const haloGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, h * 0.55);
-      haloGrad.addColorStop(0, 'rgba(255, 244, 194, 0.9)');
-      haloGrad.addColorStop(0.45, 'rgba(226, 184, 66, 0.35)');
-      haloGrad.addColorStop(1, 'rgba(226, 184, 66, 0)');
-      ctx.fillStyle = haloGrad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, h * 0.55, 0, Math.PI * 2);
-      ctx.fill();
-
-      // मंडला किरणे
-      ctx.strokeStyle = 'rgba(255, 236, 179, 0.35)';
-      ctx.lineWidth = 1;
-      for (let i = 0; i < 24; i++) {
-        const ang = (i * Math.PI) / 12;
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(ang) * 28, cy + Math.sin(ang) * 28);
-        ctx.lineTo(cx + Math.cos(ang) * (h * 0.44), cy + Math.sin(ang) * (h * 0.44));
-        ctx.stroke();
-      }
-
-      // राजवाडा घुमट व कमानी (Royal Palace Domes Silhouette)
-      ctx.fillStyle = '#2B050A';
-      // डावा व उजवा बुरुज
-      ctx.fillRect(w * 0.14, h * 0.45, w * 0.08, h * 0.45);
-      ctx.fillRect(w * 0.78, h * 0.45, w * 0.08, h * 0.45);
-      // मध्यवर्ती मंडप छत
-      ctx.beginPath();
-      ctx.moveTo(cx - w * 0.24, h * 0.46);
-      ctx.quadraticCurveTo(cx, h * 0.22, cx + w * 0.24, h * 0.46);
-      ctx.closePath();
-      ctx.fill();
-
-      // मंडपाचे सुवर्ण खांब
-      ctx.strokeStyle = '#E2B842';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(cx - w * 0.18, h * 0.46);
-      ctx.lineTo(cx - w * 0.18, h * 0.85);
-      ctx.moveTo(cx + w * 0.18, h * 0.46);
-      ctx.lineTo(cx + w * 0.18, h * 0.85);
-      ctx.stroke();
-
-      // मध्यभागी पवित्र अग्निकुंड (Sacred Fire)
-      ctx.fillStyle = '#E67E22';
-      ctx.beginPath();
-      ctx.moveTo(cx, h * 0.65);
-      ctx.quadraticCurveTo(cx + 12, h * 0.74, cx, h * 0.79);
-      ctx.quadraticCurveTo(cx - 12, h * 0.74, cx, h * 0.65);
-      ctx.fill();
-
-      // वर व वधू आकृती (Bride & Groom Varmala Silhouette)
-      ctx.fillStyle = '#1E0306';
-      // वर (डावीकडे)
-      ctx.beginPath();
-      ctx.arc(cx - 32, h * 0.58, 9, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(cx - 46, h * 0.84);
-      ctx.lineTo(cx - 40, h * 0.66);
-      ctx.lineTo(cx - 22, h * 0.66);
-      ctx.lineTo(cx - 18, h * 0.84);
-      ctx.fill();
-
-      // वधू (उजवीकडे)
-      ctx.beginPath();
-      ctx.arc(cx + 32, h * 0.60, 8.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(cx + 16, h * 0.84);
-      ctx.lineTo(cx + 24, h * 0.68);
-      ctx.lineTo(cx + 40, h * 0.68);
-      ctx.lineTo(cx + 50, h * 0.84);
-      ctx.fill();
-
-      // सुवर्ण वरमाला (Golden Garland Arc)
-      ctx.strokeStyle = '#FFF2B2';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(cx - 22, h * 0.67);
-      ctx.quadraticCurveTo(cx, h * 0.74, cx + 24, h * 0.68);
-      ctx.stroke();
-    }
-    window.addEventListener('resize', renderRoyalWeddingArtwork);
-
-    // =========================================================================
-    // मराठी अंक व टॉप काउंटडाऊन टायमर (MM DD YY HH MM SS)
+    // ६. मराठी अंक व टॉप काउंटडाऊन टायमर (MM DD YY HH MM SS)
     // =========================================================================
     const marathiDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
     function toMarathiNum(num) {
@@ -1451,7 +1261,7 @@
     updateMarathiCountdown();
 
     // =========================================================================
-    // सूचना संदेश (TOAST NOTIFICATION)
+    // ७. सूचना संदेश (TOAST NOTIFICATION)
     // =========================================================================
     function showToast(message) {
       const container = document.getElementById('toast-container');
@@ -1464,11 +1274,11 @@
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 300);
-      }, 4000);
+      }, 4200);
     }
 
     // =========================================================================
-    // कॅलेंडर (.ics) डाउनलोड व पत्ता कॉपी
+    // ८. कॅलेंडर (.ics) डाउनलोड व पत्ता कॉपी
     // =========================================================================
     document.getElementById('download-main-ics').addEventListener('click', () => {
       const icsContent = [
@@ -1507,153 +1317,12 @@
       showToast('विवाह स्थळाचा पत्ता कॉपी केला गेला!');
     });
 
-    // =========================================================================
-    // आगमन नोंदणी (RSVP -> GOOGLE FORM १)
-    // =========================================================================
-    const rsvpForm = document.getElementById('rsvp-form');
-    const rsvpThankyou = document.getElementById('rsvp-thankyou');
+  
 
-    rsvpForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('guest-name').value.trim();
-      const contact = document.getElementById('guest-contact').value.trim();
-      const attending = document.querySelector('input[name="attending"]:checked').value;
-      const selectedCeremonies = Array.from(document.querySelectorAll('input[name="ceremony"]:checked'))
-        .map(el => el.value)
-        .join(', ') || 'शुभविवाह (२६ जानेवारी)';
-
-      if (!name || !contact) return;
-
-      // गुगल फॉर्म १ मध्ये डेटा पाठवणे
-      const cfg = GOOGLE_FORM_CONFIG.rsvp;
-      submitToGoogleForm(cfg, {
-        [cfg.entries.name]: name,
-        [cfg.entries.contact]: contact,
-        [cfg.entries.attending]: attending,
-        [cfg.entries.ceremonies]: selectedCeremonies
-      });
-
-      document.getElementById('thankyou-guest-name').textContent = name;
-      rsvpForm.classList.add('hidden');
-      rsvpThankyou.classList.remove('hidden');
-
-      triggerPetalExplosion(window.innerWidth / 2, window.innerHeight / 2, 100);
-      showToast(`धन्यवाद ${name}! आपली उपस्थिती गुगल फॉर्ममध्ये नोंदवली गेली आहे.`);
-    });
-
-    document.getElementById('reset-rsvp-btn').addEventListener('click', () => {
-      rsvpForm.reset();
-      rsvpThankyou.classList.add('hidden');
-      rsvpForm.classList.remove('hidden');
-    });
+  
 
     // =========================================================================
-    // शुभाशीर्वाद कट्टा (BLESSINGS WALL -> GOOGLE FORM २)
-    // =========================================================================
-    const blessingsList = [
-      {
-        author: 'आनकर परिवार वडीलधारी मंडळी',
-        relation: 'अमरावती',
-        message: 'कुलस्वामिनी आई तुळजाभवानी माता व श्री आसरा मातेच्या कृपेने चि. देवेश व चि. सौ. का. केतकी यांचा संसार सुखाचा, आनंदाचा आणि भरभराटीचा होवो, हाच मनःपूर्वक शुभाशीर्वाद!',
-        date: 'आज'
-      },
-      {
-        author: 'स्नेहांश, स्वर्णिका, कौशिक व अगस्त्य',
-        relation: 'बालगोपाळ परिवार',
-        message: 'मामाच्या लग्नाला सर्वांनी सहकुटुंब नक्की यायचे आहे! आम्ही तुमची आतुरतेने वाट पाहत आहोत.',
-        date: 'आज'
-      },
-      {
-        author: 'डॉ. सुहास कुलकर्णी व परिवार',
-        relation: 'स्नेही • अमरावती',
-        message: 'आनकर व ठाकूर (रघुवंशी) परिवाराचे मनःपूर्वक अभिनंदन! नवदांपत्यास भावी आयुष्यासाठी खूप खूप शुभेच्छा.',
-        date: 'नुकतेच'
-      }
-    ];
-
-    const blessingsGrid = document.getElementById('blessings-grid');
-    function renderBlessings() {
-      blessingsGrid.innerHTML = '';
-      blessingsList.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'royal-folio rounded-3xl p-6 flex flex-col justify-between';
-        card.innerHTML = `
-          <div>
-            <div class="text-antique text-xl mb-1.5">❝</div>
-            <p class="font-serif text-base sm:text-lg text-charcoal/95 leading-relaxed mb-4">${item.message}</p>
-          </div>
-          <div class="pt-3 border-t border-antique/35 flex items-center justify-between">
-            <div>
-              <h4 class="font-display text-sm sm:text-base font-bold text-crimson">${item.author}</h4>
-              <p class="text-xs text-charcoal/75">${item.relation || 'शुभेच्छुक'}</p>
-            </div>
-            <span class="text-xs text-antique-dark font-bold">${item.date}</span>
-          </div>
-        `;
-        blessingsGrid.appendChild(card);
-      });
-    }
-
-    document.getElementById('blessing-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const author = document.getElementById('blessing-author').value.trim();
-      const relation = document.getElementById('blessing-relation').value.trim() || 'स्नेहीजन';
-      const message = document.getElementById('blessing-text').value.trim();
-      if (!author || !message) return;
-
-      // स्वतंत्र गुगल फॉर्म २ मध्ये शुभाशीर्वाद पाठवणे
-      const bCfg = GOOGLE_FORM_CONFIG.blessings;
-      submitToGoogleForm(bCfg, {
-        [bCfg.entries.author]: author,
-        [bCfg.entries.relation]: relation,
-        [bCfg.entries.message]: message
-      });
-
-      blessingsList.unshift({
-        author,
-        relation,
-        message,
-        date: 'आत्ताच'
-      });
-      renderBlessings();
-      e.target.reset();
-      triggerPetalExplosion(window.innerWidth / 2, window.innerHeight * 0.6, 75);
-      showToast('आपला शुभाशीर्वाद स्वतंत्र गुगल फॉर्ममध्ये जतन केला गेला!');
-    });
-
-    // =========================================================================
-    // वेडिंग ऑडियो ट्रॅक कंट्रोल (WEDDING AUDIO TRACK CONTROL)
-    // =========================================================================
-    const bgAudio = document.getElementById('bgAudio');
-    let isAudioPlaying = false;
-
-    function toggleAudioTrack() {
-      const label = document.getElementById('audio-label');
-      if (!isAudioPlaying) {
-        try {
-          const playPromise = bgAudio.play();
-          if (playPromise !== undefined) {
-            playPromise.catch(err => {
-              showToast('ब्राउझर सेटिंग्जमुळे ध्वनी सुरू होऊ शकला नाही');
-            });
-          }
-          isAudioPlaying = true;
-          label.textContent = 'नाद बंद करा';
-          showToast('विवाह संगीत चालू झाला आहे');
-        } catch (err) {
-          showToast('ध्वनी सुरू होऊ शकला नाही');
-        }
-      } else {
-        bgAudio.pause();
-        isAudioPlaying = false;
-        label.textContent = 'मंगल नाद';
-      }
-    }
-
-    document.getElementById('audio-toggle').addEventListener('click', toggleAudioTrack);
-
-    // =========================================================================
-    // स्क्रोल ॲनिमेशन व प्रारंभिक सेटअप
+    // ११. स्क्रोल ॲनिमेशन व प्रारंभिक सेटअप
     // =========================================================================
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1664,7 +1333,7 @@
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
     window.addEventListener('DOMContentLoaded', () => {
-      renderRoyalWeddingArtwork();
+      attachCoupleImageFallbacks();
       renderBlessings();
     });
   </script>
