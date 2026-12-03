@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>D & K — Luxury Wedding Invitation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>D &amp; K — Luxury Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -12,7 +12,6 @@
     :root {
       --cream-bg: #f6f2ea;
       --cream-card: #fbf8f3;
-      --pearl-light: #ffffff;
       --gold-champagne: #cbb382;
       --gold-dark: #9c8252;
       --slate-blue: #9cb0b8;
@@ -26,29 +25,33 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background-color: #e8e2d7;
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #1f1d1a;
       font-family: 'Montserrat', sans-serif;
       color: var(--text-dark);
       display: flex;
       justify-content: center;
-      min-height: 100vh;
-      overflow-x: hidden;
+      align-items: center;
+      overflow: hidden;
     }
 
-    /* Mobile Frame Container */
-    .invitation-wrapper {
+    /* Mobile App Viewport */
+    .app-shell {
       width: 100%;
       max-width: 430px;
+      height: 100vh;
+      max-height: 860px;
       background-color: var(--cream-bg);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
       position: relative;
       overflow: hidden;
     }
 
-    /* Typography Helpers */
     .serif { font-family: 'Cormorant Garamond', serif; }
     .script { font-family: 'Great Vibes', cursive; }
     .uppercase-track {
@@ -59,356 +62,432 @@
     }
 
     /* =========================================
-       1. HERO ENVELOPE & RIBBON REVEAL
+       FLOATING AUDIO CONTROL BUTTON
        ========================================= */
-    .hero-stage {
-      position: relative;
-      width: 100%;
-      height: 760px;
-      background: radial-gradient(circle at 50% 45%, #fffdf9 0%, #efe8dc 70%, #e4dac9 100%);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Embossed Invitation Card Underneath */
-    .inner-card {
-      position: relative;
-      width: 88%;
-      height: 88%;
-      background: linear-gradient(145deg, #fcfaf6 0%, #f3ede2 100%);
-      border-radius: 8px;
-      box-shadow: inset 0 0 30px rgba(255,255,255,0.9), 0 10px 30px rgba(0,0,0,0.08);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 24px;
-      z-index: 1;
-    }
-
-    /* Decorative Scalloped Inner Frame */
-    .scallop-frame {
+    .audio-toggle {
       position: absolute;
-      inset: 18px;
-      border: 1.5px solid rgba(190, 172, 140, 0.45);
-      border-radius: 140px / 220px;
-      box-shadow: inset 0 2px 4px rgba(255,255,255,0.9), 0 2px 5px rgba(160,140,105,0.15);
-      pointer-events: none;
-    }
-
-    .scallop-frame::before {
-      content: '';
-      position: absolute;
-      inset: 6px;
-      border: 1px dashed rgba(190, 172, 140, 0.5);
-      border-radius: 134px / 214px;
-    }
-
-    /* Corner Floral Reliefs (CSS Art + SVG) */
-    .corner-floral {
-      position: absolute;
-      width: 110px;
-      height: 110px;
-      opacity: 0.55;
-      pointer-events: none;
-    }
-    .tl { top: 8px; left: 8px; }
-    .tr { top: 8px; right: 8px; transform: scaleX(-1); }
-    .bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
-    .br { bottom: 8px; right: 8px; transform: scale(-1); }
-
-    .hero-names {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: all 1.2s ease;
-    }
-    .hero-stage.unveiled .hero-names {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .hero-names .script-name {
-      font-size: 3.4rem;
-      color: #6b645c;
-      line-height: 1.05;
-      font-weight: 400;
-    }
-
-    .hero-names .amp {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.4rem;
-      color: var(--gold-dark);
-      margin: 4px 0;
-    }
-
-    /* Silk Organza Ribbon Layer */
-    .ribbon-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: opacity 0.9s ease, transform 1s ease;
-    }
-
-    .ribbon-band {
-      position: absolute;
-      width: 100%;
-      height: 64px;
-      background: linear-gradient(180deg,
-        rgba(255,255,255,0.2) 0%,
-        rgba(247,239,226,0.88) 25%,
-        rgba(255,253,249,0.95) 50%,
-        rgba(235,223,203,0.88) 75%,
-        rgba(255,255,255,0.2) 100%);
-      box-shadow: 0 8px 20px rgba(140, 120, 90, 0.14);
-      backdrop-filter: blur(2px);
-      transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
-    }
-
-    .ribbon-bow {
-      position: relative;
-      z-index: 4;
-      width: 240px;
-      height: 180px;
-      transition: transform 0.8s ease, opacity 0.7s ease;
-    }
-
-    .hero-stage.ribbon-untied .ribbon-band {
-      transform: scaleX(0);
-      opacity: 0;
-    }
-    .hero-stage.ribbon-untied .ribbon-bow {
-      transform: scale(0.7);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .hero-stage.ribbon-untied .ribbon-layer {
-      pointer-events: none;
-    }
-
-    /* Translucent Ginkgo Envelope Flaps Layer */
-    .envelope-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      transition: opacity 0.8s ease 0.5s;
-    }
-
-    .flap {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(253, 250, 244, 0.96), rgba(236, 227, 212, 0.94));
-      box-shadow: 0 0 25px rgba(130, 112, 82, 0.22);
-      transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
-      overflow: hidden;
-    }
-
-    /* Ginkgo Vein Texture Overlay */
-    .flap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: repeating-radial-gradient(circle at 50% 100%, rgba(255,255,255,0.5) 0px, rgba(215,202,180,0.25) 3px, transparent 6px);
-      opacity: 0.75;
-    }
-
-    .flap-left {
-      clip-path: polygon(0 0, 52% 50%, 0 100%);
-      transform-origin: left center;
-    }
-    .flap-right {
-      clip-path: polygon(100% 0, 48% 50%, 100% 100%);
-      transform-origin: right center;
-    }
-    .flap-bottom {
-      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-      transform-origin: bottom center;
-    }
-    .flap-top {
-      clip-path: polygon(0 0, 100% 0, 50% 52%);
-      transform-origin: top center;
-      filter: drop-shadow(0 8px 14px rgba(120, 100, 70, 0.22));
-    }
-
-    /* Wax Seal Button */
-    .wax-seal-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 96px;
-      height: 96px;
-      border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
-      background: radial-gradient(circle at 35% 30%, #efe1c3 0%, #cbb382 45%, #9e8350 90%, #7d6538 100%);
-      box-shadow:
-        0 10px 22px rgba(70, 55, 30, 0.35),
-        inset 0 3px 6px rgba(255, 250, 235, 0.8),
-        inset 0 -4px 8px rgba(85, 65, 30, 0.5);
-      border: none;
-      cursor: pointer;
-      z-index: 6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
-    }
-
-    .wax-seal-btn:hover {
-      transform: translate(-50%, -50%) scale(1.05);
-    }
-
-    .wax-inner-ring {
-      width: 72px;
-      height: 72px;
+      top: 16px;
+      right: 16px;
+      z-index: 60;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 2px solid rgba(120, 95, 50, 0.45);
-      box-shadow: inset 0 2px 4px rgba(70, 52, 22, 0.4), 0 1px 2px rgba(255, 248, 230, 0.7);
-      display: flex;
+      background: rgba(255, 252, 245, 0.88);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      display: none;
       align-items: center;
       justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      color: #6e572c;
-      text-shadow: 0 1px 0 rgba(255,250,235,0.65);
-      letter-spacing: -1px;
-    }
-
-    .tap-hint {
-      position: absolute;
-      bottom: 34px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 7;
-      background: rgba(255, 253, 249, 0.85);
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+      cursor: pointer;
       color: var(--gold-dark);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      pointer-events: none;
-      animation: pulseHint 2s infinite;
+      backdrop-filter: blur(4px);
     }
-
-    @keyframes pulseHint {
-      0%, 100% { opacity: 0.75; transform: translateX(-50%) translateY(0); }
-      50% { opacity: 1; transform: translateX(-50%) translateY(-3px); }
-    }
-
-    /* Opened Envelope State */
-    .hero-stage.envelope-opened .flap-top {
-      transform: translateY(-105%);
-    }
-    .hero-stage.envelope-opened .wax-seal-btn {
-      transform: translate(-50%, -420px);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .hero-stage.envelope-opened .flap-left {
-      transform: translateX(-105%);
-    }
-    .hero-stage.envelope-opened .flap-right {
-      transform: translateX(105%);
-    }
-    .hero-stage.envelope-opened .flap-bottom {
-      transform: translateY(105%);
-    }
-    .hero-stage.envelope-opened .envelope-layer {
-      pointer-events: none;
+    .audio-toggle.visible {
+      display: flex;
     }
 
     /* =========================================
-       2. COUNTDOWN SECTION
+       ROSE PETAL BLAST CANVAS OVERLAY
        ========================================= */
-    .countdown-section {
-      background: linear-gradient(180deg, #97acb5 0%, #a9bcc3 100%);
-      color: #ffffff;
-      padding: 48px 24px;
+    #petalCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 55;
+    }
+
+    /* =========================================
+       REALISTIC 3D ENVELOPE FLAPS USING Invitation-front1.png
+       ========================================= */
+    .envelope-3d-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      perspective: 1600px;
+      transform-style: preserve-3d;
+      overflow: hidden;
+      transition: opacity 0.85s ease 1.15s, visibility 0s linear 2s;
+    }
+
+    .envelope-3d-stage.opened {
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Shared Flap Base using your exact Invitation-front1.png */
+    .img-flap {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/images/Invitation-front1.png');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      backface-visibility: visible;
+      will-change: transform, filter;
+    }
+
+    /* Bottom Triangular Fold (underneath side flaps) */
+    .flap-bottom {
+      z-index: 41;
+      clip-path: polygon(0% 100%, 50% 49.5%, 100% 100%);
+      transform-origin: bottom center;
+      transition: transform 1.15s cubic-bezier(0.35, 0, 0.2, 1) 0.48s, filter 1s ease 0.48s;
+    }
+
+    /* Left Triangular Fold */
+    .flap-left {
+      z-index: 42;
+      clip-path: polygon(0% 0%, 50.2% 49.5%, 0% 100%);
+      transform-origin: left center;
+      transition: transform 1.15s cubic-bezier(0.35, 0, 0.2, 1) 0.36s, filter 1s ease 0.36s;
+    }
+
+    /* Right Triangular Fold */
+    .flap-right {
+      z-index: 42;
+      clip-path: polygon(100% 0%, 49.8% 49.5%, 100% 100%);
+      transform-origin: right center;
+      transition: transform 1.15s cubic-bezier(0.35, 0, 0.2, 1) 0.36s, filter 1s ease 0.36s;
+    }
+
+    /* Top Triangular Flap (Overlaps the center and carries the D&K Wax Seal) */
+    .flap-top-group {
+      position: absolute;
+      inset: 0;
+      z-index: 44;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 1.2s cubic-bezier(0.32, 0.05, 0.2, 1), filter 1.2s ease;
+      filter: drop-shadow(0 8px 16px rgba(95, 78, 52, 0.26));
+    }
+
+    .flap-top {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/images/Invitation-front1.png');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      /* Polygon wraps around the top fold + circular D&K wax seal so the seal lifts WITH the top flap */
+      clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        59% 43%,
+        62% 49.5%,
+        59% 56%,
+        50% 59.5%,
+        41% 56%,
+        38% 49.5%,
+        41% 43%
+      );
+    }
+
+    /* =========================================
+       3D OPENED ANIMATION STATES
+       ========================================= */
+    .envelope-3d-stage.opened .flap-top-group {
+      transform: rotateX(172deg) translateY(-6%);
+      filter: drop-shadow(0 28px 34px rgba(60, 48, 30, 0.38));
+    }
+
+    .envelope-3d-stage.opened .flap-left {
+      transform: rotateY(-168deg);
+      filter: brightness(0.94);
+    }
+
+    .envelope-3d-stage.opened .flap-right {
+      transform: rotateY(168deg);
+      filter: brightness(0.94);
+    }
+
+    .envelope-3d-stage.opened .flap-bottom {
+      transform: rotateX(-168deg);
+      filter: brightness(0.92);
+    }
+
+    /* Interactive Center Hotspot over the D&K Wax Seal */
+    .seal-hotspot {
+      position: absolute;
+      top: 49.5%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 46;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .envelope-3d-stage.opened .seal-hotspot {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .seal-pulse-ring {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 248, 228, 0.9);
+      box-shadow: 0 0 22px rgba(203, 179, 130, 0.7);
+      animation: sealPulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .cover-tap-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 47;
+      background: rgba(255, 253, 248, 0.9);
+      color: var(--gold-dark);
+      padding: 8px 18px;
+      border-radius: 24px;
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      pointer-events: none;
+      white-space: nowrap;
+      animation: hintFloat 2s infinite ease-in-out;
+      transition: opacity 0.3s ease;
+    }
+
+    .envelope-3d-stage.opened .cover-tap-hint {
+      opacity: 0;
+    }
+
+    @keyframes hintFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-4px); }
+    }
+
+    /* =========================================
+       HORIZONTAL SWIPE-LEFT PAGE DECK
+       ========================================= */
+    .carousel-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      touch-action: pan-y;
+      /* Subtle zoom-in reveal as the envelope flaps unfold */
+      transform: scale(0.94);
+      transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    .carousel-container.revealed {
+      transform: scale(1);
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: transform;
+    }
+
+    .slide-page {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 24px 64px;
+      scrollbar-width: none;
+    }
+    .slide-page::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Swipe Left Prompt & Page Dots */
+    .swipe-footer-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .swipe-cue {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: rgba(255, 253, 248, 0.88);
+      padding: 4px 12px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      animation: swipeNudge 2s infinite;
+    }
+
+    @keyframes swipeNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-6px); }
+    }
+
+    .page-dots {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(156, 130, 82, 0.3);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 18px;
+      border-radius: 4px;
+      background: var(--gold-dark);
+    }
+
+    /* =========================================
+       SLIDE 1: EMBOSSED INVITATION CARD
+       ========================================= */
+    /* =========================================
+       SLIDE 1: VIDEO BACKGROUND + DELAYED NAMES
+       ========================================= */
+      .slide-hero {
+        padding: 0 !important;
+        overflow: hidden;
+      }
+
+      .inner-card {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #f6f2ea;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 32px 24px;
+        overflow: hidden;
+      }
+
+      /* 5-second ribbon untie video placed BEHIND the card content */
+      .card-bg-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Names stay hidden for 5s while ribbon unties, then fade in smoothly */
+      .hero-names {
+        position: relative;
+        z-index: 3;
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+        transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+
+      .hero-names.show-names {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .hero-names .script-name {
+        font-size: 3.3rem;
+        color: #5e574f;
+        line-height: 1.05;
+        text-shadow: 0 1px 10px rgba(255, 252, 245, 0.85);
+      }
+
+      .hero-names .amp {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-size: 1.4rem;
+        color: var(--gold-dark);
+        margin: 4px 0;
+      }
+
+    /* =========================================
+       SLIDE 2: COUNTDOWN & SCRATCH REVEAL
+       ========================================= */
+    .slide-countdown {
+      background: linear-gradient(180deg, #97acb5 0%, #c6d2d6 52%, #f4efe6 52%, #efe8dc 100%);
       text-align: center;
+      justify-content: space-between;
+      padding-top: 44px;
     }
 
     .countdown-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2rem;
-      font-weight: 400;
-      margin-bottom: 22px;
-      letter-spacing: 0.04em;
+      color: #ffffff;
+      margin-bottom: 14px;
     }
 
     .countdown-box {
       background: #f8f5ef;
       color: var(--text-dark);
       border-radius: 6px;
-      padding: 18px 12px;
+      padding: 16px 10px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 4px;
       box-shadow: 0 10px 25px rgba(45, 65, 78, 0.18);
-      border: 1px solid rgba(255,255,255,0.7);
-      margin-bottom: 20px;
     }
 
     .cd-item .num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
+      font-size: 1.8rem;
       font-weight: 500;
       line-height: 1.1;
-      color: #4f575c;
     }
 
     .cd-item .lbl {
-      font-size: 0.55rem;
-      letter-spacing: 0.16em;
+      font-size: 0.54rem;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--text-muted);
       margin-top: 4px;
     }
 
-    .see-you-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.9rem;
-      color: rgba(255, 255, 255, 0.95);
-    }
-
-    /* =========================================
-       3. SCRATCH TO REVEAL PHOTO
-       ========================================= */
-    .scratch-section {
-      padding: 46px 24px;
-      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #eae4dc 45%, #d9e2e5 75%, #efe8df 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-
-    .pearl-border-box {
-      width: 100%;
-      padding: 28px;
-      border: 1px solid rgba(255,255,255,0.8);
-      box-shadow: inset 0 0 30px rgba(255,255,255,0.8);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
     .oval-frame {
       position: relative;
-      width: 220px;
-      height: 290px;
+      width: 210px;
+      height: 275px;
+      margin: 14px auto 0;
       border-radius: 50%;
-      padding: 10px;
+      padding: 9px;
       background: linear-gradient(135deg, #fffdf9, #dfd5c5);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.12), inset 0 2px 5px #ffffff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.14), inset 0 2px 5px #ffffff;
     }
 
     .oval-inner {
@@ -437,19 +516,14 @@
     }
 
     /* =========================================
-       4. LOCATION SECTION
+       SLIDE 3: LOCATION
        ========================================= */
-    .section-pad {
-      padding: 56px 28px;
-      text-align: center;
-    }
-
     .section-heading {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2.3rem;
       font-weight: 400;
       color: #5b5751;
-      margin-bottom: 6px;
+      text-align: center;
     }
 
     .section-script-sub {
@@ -457,65 +531,41 @@
       font-size: 2.4rem;
       color: #7c7469;
       line-height: 1.1;
+      text-align: center;
       margin-bottom: 6px;
     }
 
     .body-copy {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.08rem;
-      line-height: 1.65;
+      line-height: 1.6;
       color: var(--text-muted);
-      margin: 18px 0;
-    }
-
-    .venue-illustration {
-      width: 100%;
-      max-width: 310px;
-      margin: 22px auto;
-      opacity: 0.88;
+      margin: 14px 0;
+      text-align: center;
     }
 
     .btn-outline {
       display: inline-block;
-      padding: 14px 34px;
+      padding: 13px 32px;
       border: 1px solid var(--border-soft);
       outline: 1px solid rgba(156, 130, 82, 0.18);
       outline-offset: -4px;
-      background: rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.55);
       color: var(--text-dark);
       text-decoration: none;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      transition: all 0.3s ease;
       cursor: pointer;
     }
 
-    .btn-outline:hover {
-      background: var(--gold-champagne);
-      color: #fff;
-    }
-
     /* =========================================
-       5. TIMELINE ("THE DAY")
+       SLIDE 4: TIMELINE ("THE DAY")
        ========================================= */
-    .timeline-section {
-      background: linear-gradient(180deg, #f3ede2 0%, #f8f4ec 100%);
-      padding: 58px 32px;
-      position: relative;
-      border-top: 1px solid rgba(190,172,140,0.25);
-      border-bottom: 1px solid rgba(190,172,140,0.25);
-    }
-
-    .timeline-header {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
     .timeline-list {
       position: relative;
-      max-width: 280px;
-      margin: 0 auto;
+      max-width: 270px;
+      margin: 22px auto 0;
       padding-left: 28px;
     }
 
@@ -531,7 +581,7 @@
 
     .tl-item {
       position: relative;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
       text-align: left;
     }
 
@@ -544,45 +594,44 @@
       height: 7px;
       border-radius: 50%;
       background: var(--gold-champagne);
-      box-shadow: 0 0 0 3px #f6f1e7;
+      box-shadow: 0 0 0 3px var(--cream-bg);
     }
 
     .tl-time {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 500;
-      color: var(--text-dark);
     }
 
     .tl-event {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold-dark);
-      margin: 2px 0 4px;
+      margin: 2px 0;
     }
 
     .tl-desc {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text-muted);
     }
 
     /* =========================================
-       6. DRESS CODE & TRANSPORTATION
+       SLIDE 5: DRESS CODE & TRANSPORTATION
        ========================================= */
     .dress-card {
-      margin: 24px;
-      padding: 42px 22px;
+      padding: 26px 18px;
       border: 1px solid var(--border-soft);
       position: relative;
       text-align: center;
       background: var(--cream-card);
+      margin-bottom: 20px;
     }
 
     .mini-wax {
-      width: 54px;
-      height: 54px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #f3e7cf, #cbb382 65%, #9e8350);
       box-shadow: 0 6px 14px rgba(0,0,0,0.12);
@@ -591,90 +640,66 @@
       justify-content: center;
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
+      font-size: 0.9rem;
       color: #6e572c;
       position: absolute;
-      bottom: -24px;
-      right: 18px;
-    }
-
-    .transport-section {
-      background: linear-gradient(135deg, #efe8dc, #e5dccd);
-      padding: 48px 22px;
+      bottom: -20px;
+      right: 14px;
     }
 
     .transport-paper {
-      background: rgba(252, 250, 246, 0.94);
-      padding: 38px 24px;
+      background: rgba(252, 250, 246, 0.95);
+      border: 1px solid var(--border-soft);
+      padding: 24px 18px;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
     }
 
     /* =========================================
-       7. WHERE TO STAY & GIFT
+       SLIDE 6: WHERE TO STAY & GIFT
        ========================================= */
     .hotel-card {
       border: 1px solid var(--border-soft);
       background: linear-gradient(180deg, #fbf9f5, #f4ede1);
-      padding: 34px 20px;
-      margin: 22px 0;
+      padding: 18px 16px;
+      margin: 12px 0;
       border-radius: 4px;
-      box-shadow: 0 8px 20px rgba(156, 130, 82, 0.08);
+      text-align: center;
     }
 
     .hotel-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
-      margin-bottom: 14px;
-      color: var(--text-dark);
-    }
-
-    .gift-section {
-      background: #b7c4c9;
-      padding: 48px 22px;
-      text-align: center;
-    }
-
-    .gift-card {
-      background: var(--cream-card);
-      padding: 40px 22px;
-      border: 1px solid rgba(255,255,255,0.8);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      font-size: 1.45rem;
+      margin-bottom: 6px;
     }
 
     .iban-box {
       font-family: monospace;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       background: #efeae0;
-      padding: 10px;
-      margin: 14px 0 22px;
-      letter-spacing: 0.05em;
-      color: var(--text-dark);
+      padding: 8px;
+      margin: 10px 0 14px;
     }
 
     /* =========================================
-       8. INTERACTIVE RSVP SECTION
+       SLIDE 7: INTERACTIVE RSVP
        ========================================= */
-    .rsvp-section {
+    .slide-rsvp {
       background-color: var(--deep-navy);
       color: #ffffff;
-      padding: 58px 24px;
       text-align: center;
+      justify-content: flex-start;
+      padding-top: 48px;
     }
 
     .rsvp-envelope-box {
-      width: 280px;
-      height: 175px;
-      margin: 30px auto 14px;
+      width: 240px;
+      height: 145px;
+      margin: 22px auto 12px;
       position: relative;
       background: #f5f0e6;
       border-radius: 4px;
       box-shadow: 0 16px 35px rgba(0,0,0,0.28);
       cursor: pointer;
-      transition: transform 0.3s ease;
-    }
-
-    .rsvp-envelope-box:hover {
-      transform: translateY(-3px);
     }
 
     .rsvp-flap {
@@ -682,13 +707,12 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 105px;
+      height: 88px;
       background: linear-gradient(180deg, #fffdf9, #ebe3d3);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.7s ease;
       z-index: 3;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
     }
 
     .rsvp-envelope-box.open .rsvp-flap {
@@ -705,555 +729,642 @@
     }
 
     .rsvp-form {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.9s ease, opacity 0.7s ease, margin-top 0.7s ease;
+      display: none;
       text-align: left;
+      margin-top: 16px;
     }
 
     .rsvp-form.visible {
-      max-height: 750px;
-      opacity: 1;
-      margin-top: 28px;
+      display: block;
     }
 
     .form-group {
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .form-label {
       display: block;
       text-align: center;
-      font-size: 0.65rem;
-      letter-spacing: 0.22em;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(255,255,255,0.85);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .form-input, .form-textarea {
       width: 100%;
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.28);
-      padding: 12px 14px;
+      padding: 10px 12px;
       color: #ffffff;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       outline: none;
-    }
-
-    .form-input::placeholder, .form-textarea::placeholder {
-      color: rgba(255,255,255,0.45);
     }
 
     .radio-stack {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 18px;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
-    }
-
-    .radio-stack label {
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .counter-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 240px;
-      margin: 0 auto;
-    }
-
-    .circle-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.4);
-      background: transparent;
-      color: #fff;
-      cursor: pointer;
+      font-size: 1.05rem;
     }
 
     .btn-rsvp-submit {
       display: block;
       width: 100%;
-      padding: 15px;
+      padding: 13px;
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.65);
       color: #fff;
-      letter-spacing: 0.25em;
-      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      font-size: 0.68rem;
       text-transform: uppercase;
       cursor: pointer;
-      margin-top: 10px;
-      transition: background 0.3s;
-    }
-
-    .btn-rsvp-submit:hover {
-      background: rgba(255,255,255,0.15);
-    }
-
-    /* =========================================
-       9. FOOTER
-       ========================================= */
-    .footer-section {
-      padding: 58px 24px 42px;
-      text-align: center;
-      background: var(--cream-bg);
-    }
-
-    .pearl-wax {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 24px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffffff, #ece6dc 60%, #d5ccb9);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08), inset 0 2px 5px #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #9e9484;
     }
   </style>
 </head>
 <body>
 
-  <main class="invitation-wrapper">
+  <main class="app-shell" id="appShell">
 
-    <!-- 1. HERO ENVELOPE & SILK RIBBON REVEAL -->
-    <section class="hero-stage" id="heroStage">
-      <!-- Inner Embossed Invitation Card -->
-      <div class="inner-card">
-        <div class="scallop-frame"></div>
+    <!-- BACKGROUND LOOPING AUDIO -->
+    <audio id="bgAudio" src="assets/audio/Audio-track.mp3" loop preload="auto"></audio>
 
-        <!-- Subtle Corner Floral SVG Reliefs -->
-        <svg class="corner-floral tl" viewBox="0 0 100 100">
-          <path d="M10,90 Q15,20 90,10 Q40,35 10,90 Z" fill="none" stroke="#c8b798" stroke-width="1.2"/>
-          <circle cx="32" cy="32" r="14" fill="none" stroke="#c8b798" stroke-width="1"/>
-          <circle cx="32" cy="32" r="7" fill="none" stroke="#c8b798" stroke-width="1"/>
-        </svg>
-        <svg class="corner-floral tr" viewBox="0 0 100 100">
-          <path d="M10,90 Q15,20 90,10 Q40,35 10,90 Z" fill="none" stroke="#c8b798" stroke-width="1.2"/>
-          <circle cx="32" cy="32" r="14" fill="none" stroke="#c8b798" stroke-width="1"/>
-          <circle cx="32" cy="32" r="7" fill="none" stroke="#c8b798" stroke-width="1"/>
-        </svg>
-        <svg class="corner-floral bl" viewBox="0 0 100 100">
-          <path d="M10,90 Q15,20 90,10 Q40,35 10,90 Z" fill="none" stroke="#c8b798" stroke-width="1.2"/>
-          <circle cx="32" cy="32" r="14" fill="none" stroke="#c8b798" stroke-width="1"/>
-          <circle cx="32" cy="32" r="7" fill="none" stroke="#c8b798" stroke-width="1"/>
-        </svg>
-        <svg class="corner-floral br" viewBox="0 0 100 100">
-          <path d="M10,90 Q15,20 90,10 Q40,35 10,90 Z" fill="none" stroke="#c8b798" stroke-width="1.2"/>
-          <circle cx="32" cy="32" r="14" fill="none" stroke="#c8b798" stroke-width="1"/>
-          <circle cx="32" cy="32" r="7" fill="none" stroke="#c8b798" stroke-width="1"/>
-        </svg>
-
-        <div class="hero-names">
-          <p class="serif" style="font-size: 1.05rem; color: var(--text-muted); margin-bottom: 18px;">
-            Together with<br>their families
-          </p>
-          <div class="script script-name">Delilah</div>
-          <div class="amp">&amp;</div>
-          <div class="script script-name">Kieran</div>
-
-          <p class="serif" style="font-style: italic; font-size: 1.15rem; margin: 22px 0 16px; color: var(--text-dark);">
-            12.09.2027
-          </p>
-          <p class="serif" style="font-size: 1.25rem; color: var(--text-dark);">Villa Aurelia</p>
-          <p class="uppercase-track" style="color: var(--text-muted); margin-top: 4px;">Rome, Italy</p>
-        </div>
-      </div>
-
-      <!-- Silk Organza Ribbon Layer (Stage 2) -->
-      <div class="ribbon-layer" id="ribbonLayer" title="Tap ribbon to untie">
-        <div class="ribbon-band"></div>
-        <svg class="ribbon-bow" viewBox="0 0 240 180">
-          <!-- Left Loop -->
-          <path d="M120,75 C75,35 20,45 25,75 C30,105 80,95 120,75 Z" fill="rgba(253,249,242,0.92)" stroke="#e2d5be" stroke-width="1.2"/>
-          <!-- Right Loop -->
-          <path d="M120,75 C165,35 220,45 215,75 C210,105 160,95 120,75 Z" fill="rgba(253,249,242,0.92)" stroke="#e2d5be" stroke-width="1.2"/>
-          <!-- Left Tail -->
-          <path d="M115,82 L55,165 L82,172 L120,88 Z" fill="rgba(250,244,234,0.88)" stroke="#e2d5be" stroke-width="1"/>
-          <!-- Right Tail -->
-          <path d="M125,82 L185,165 L158,172 L120,88 Z" fill="rgba(250,244,234,0.88)" stroke="#e2d5be" stroke-width="1"/>
-          <!-- Center Knot -->
-          <rect x="108" y="62" width="24" height="26" rx="8" fill="#fdfaf4" stroke="#dacbb0" stroke-width="1.2"/>
-        </svg>
-      </div>
-
-      <!-- Translucent Ginkgo Petal Envelope Flaps (Stage 1) -->
-      <div class="envelope-layer" id="envelopeLayer">
-        <div class="flap flap-left"></div>
-        <div class="flap flap-right"></div>
-        <div class="flap flap-bottom"></div>
-        <div class="flap flap-top"></div>
-
-        <button class="wax-seal-btn" id="waxSealBtn" aria-label="Open invitation">
-          <div class="wax-inner-ring">D&amp;K</div>
-        </button>
-      </div>
-
-      <div class="tap-hint" id="tapHint">Tap seal to open</div>
-    </section>
-
-    <!-- 2. COUNTDOWN -->
-    <section class="countdown-section">
-      <h2 class="countdown-title">Countdown</h2>
-      <div class="countdown-box">
-        <div class="cd-item">
-          <div class="num" id="cdDays">283</div>
-          <div class="lbl">Days</div>
-        </div>
-        <div class="cd-item">
-          <div class="num" id="cdHours">16</div>
-          <div class="lbl">Hours</div>
-        </div>
-        <div class="cd-item">
-          <div class="num" id="cdMinutes">33</div>
-          <div class="lbl">Minutes</div>
-        </div>
-        <div class="cd-item">
-          <div class="num" id="cdSeconds">37</div>
-          <div class="lbl">Seconds</div>
-        </div>
-      </div>
-      <div class="see-you-script">See you soon!</div>
-    </section>
-
-    <!-- 3. SCRATCH TO REVEAL -->
-    <section class="scratch-section">
-      <div class="pearl-border-box">
-        <div class="oval-frame">
-          <div class="oval-inner">
-            <!-- Placeholder romantic couple portrait -->
-            <img
-              class="couple-photo"
-              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
-              alt="Couple Portrait"
-            />
-            <canvas id="scratchCanvas"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. LOCATION -->
-    <section class="section-pad">
-      <h2 class="section-heading">Location</h2>
-      <div class="section-script-sub">Villa Aurelia</div>
-      <div class="uppercase-track" style="color: var(--text-muted);">Rome, Italy</div>
-
-      <p class="body-copy">
-        Set in one of Rome's most beautiful corners, Villa Aurelia will be the setting for our celebration, surrounded by historic gardens and overlooking the Eternal City.
-      </p>
-      <p class="body-copy">
-        We recommend arriving a little early to settle in and enjoy the surroundings before the celebration begins.
-      </p>
-
-      <!-- Architectural Villa Sketch SVG -->
-      <svg class="venue-illustration" viewBox="0 0 360 160">
-        <rect x="60" y="45" width="240" height="90" fill="#f3ede2" stroke="#b5a68e" stroke-width="1.2"/>
-        <rect x="52" y="38" width="256" height="8" fill="#e5dccb" stroke="#b5a68e" stroke-width="1"/>
-        <!-- Windows Grid -->
-        <g fill="#dfd5c3" stroke="#a6967d" stroke-width="0.8">
-          <rect x="80" y="56" width="16" height="24" rx="8"/>
-          <rect x="115" y="56" width="16" height="24" rx="8"/>
-          <rect x="150" y="56" width="16" height="24" rx="8"/>
-          <rect x="194" y="56" width="16" height="24" rx="8"/>
-          <rect x="229" y="56" width="16" height="24" rx="8"/>
-          <rect x="264" y="56" width="16" height="24" rx="8"/>
-
-          <rect x="80" y="94" width="16" height="26"/>
-          <rect x="115" y="94" width="16" height="26"/>
-          <rect x="170" y="92" width="20" height="43" rx="10"/>
-          <rect x="229" y="94" width="16" height="26"/>
-          <rect x="264" y="94" width="16" height="26"/>
-        </g>
-        <line x1="20" y1="135" x2="340" y2="135" stroke="#b5a68e" stroke-width="1.2"/>
+    <!-- FLOATING MUTE / UNMUTE BUTTON -->
+    <button class="audio-toggle" id="audioToggleBtn" aria-label="Toggle Music" title="Mute / Unmute">
+      <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
       </svg>
+      <svg id="iconSoundOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
 
-      <a href="https://maps.google.com/?q=Villa+Aurelia+Rome" target="_blank" class="btn-outline">Get Directions</a>
+    <!-- ROSE PETAL SHOWER BLAST CANVAS -->
+    <canvas id="petalCanvas"></canvas>
+
+    <!-- ===================================================
+         STAGE 1: 3D FOLDING ENVELOPE (assets/images/Invitation-front1.png)
+         =================================================== -->
+    <section class="envelope-3d-stage" id="envelopeStage">
+      <!-- Bottom Fold -->
+      <div class="img-flap flap-bottom"></div>
+      <!-- Left Fold -->
+      <div class="img-flap flap-left"></div>
+      <!-- Right Fold -->
+      <div class="img-flap flap-right"></div>
+      <!-- Top Flap with D&K Wax Seal attached -->
+      <div class="flap-top-group">
+        <div class="flap-top"></div>
+      </div>
+
+      <!-- Interactive Tap Zone over the center D&K Wax Seal -->
+      <button class="seal-hotspot" id="openSealBtn" aria-label="Tap seal to open invitation">
+        <span class="seal-pulse-ring"></span>
+      </button>
+      <div class="cover-tap-hint">Tap D&amp;K Seal to Open</div>
     </section>
 
-    <!-- 5. TIMELINE ("THE DAY") -->
-    <section class="timeline-section">
-      <div class="timeline-header">
-        <h2 class="section-script-sub" style="font-size: 3rem;">The Day</h2>
-        <p class="serif" style="color: var(--text-muted); font-size: 1.05rem;">
-          A day to celebrate,<br>from the first hello to the last dance.
-        </p>
-      </div>
+    <!-- ===================================================
+         STAGE 2: SWIPE-LEFT HORIZONTAL PAGE DECK
+         =================================================== -->
+    <div class="carousel-container" id="carouselContainer">
+      <div class="carousel-track" id="carouselTrack">
 
-      <div class="timeline-list">
-        <div class="tl-item">
-          <div class="tl-time">4:30 PM</div>
-          <div class="tl-event">Welcome</div>
-          <div class="tl-desc">Drinks in the villa gardens.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">5:00 PM</div>
-          <div class="tl-event">Ceremony</div>
-          <div class="tl-desc">We say "I do" at sunset.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">6:00 PM</div>
-          <div class="tl-event">Cocktail Hour</div>
-          <div class="tl-desc">Aperitivo on the terrace.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">8:00 PM</div>
-          <div class="tl-event">Dinner</div>
-          <div class="tl-desc">Dinner under the stars.</div>
-        </div>
-        <div class="tl-item" style="margin-bottom: 0;">
-          <div class="tl-time">10:30 PM</div>
-          <div class="tl-event">Dancing</div>
-          <div class="tl-desc">Dancing until late.</div>
-        </div>
-      </div>
-    </section>
+        <!-- PAGE 1: EMBOSSED INVITATION CARD -->
+        <!-- PAGE 1: RIBBON VIDEO BACKGROUND + DELAYED NAMES -->
+        <section class="slide-page slide-hero">
+          <div class="inner-card">
+            <!-- Video sits behind the names -->
+            <video
+              id="cardBgVideo"
+              class="card-bg-video"
+              src="assets\video\INVITATION-VIDEO-CUT1.mp4"
+              muted
+              playsinline
+              preload="auto"
+            ></video>
 
-    <!-- 6. DRESS CODE -->
-    <section style="padding: 30px 0;">
-      <div class="dress-card">
-        <h2 class="section-heading">Dress Code</h2>
-        <div class="section-script-sub" style="font-size: 2rem;">Formal Attire</div>
+            <!-- Names appear after 5 seconds -->
+            <div class="hero-names" id="heroNames">
+              <p class="serif" style="font-size: 1.05rem; color: var(--text-muted); margin-bottom: 16px;">
+                Together with<br>their families
+              </p>
+              <div class="script script-name">Delilah</div>
+              <div class="amp">&amp;</div>
+              <div class="script script-name">Kieran</div>
 
-        <!-- Minimal Suit & Gown Illustration -->
-        <svg width="130" height="110" viewBox="0 0 130 110" style="margin: 18px auto; display: block;">
-          <!-- Tuxedo Jacket -->
-          <path d="M25,25 L45,25 L50,65 L20,65 Z" fill="#9fb0bc" stroke="#6f7f8a" stroke-width="1"/>
-          <polygon points="31,25 35,38 39,25" fill="#ffffff"/>
-          <!-- Evening Gown -->
-          <path d="M82,25 L92,25 L95,45 L112,95 L64,95 L79,45 Z" fill="#e6ecf0" stroke="#8c9ba5" stroke-width="1"/>
-        </svg>
-
-        <p class="body-copy" style="margin-bottom: 0;">
-          We'd love for our guests to embrace the occasion with elegant evening attire.<br>
-          Dress beautifully, feel comfortable, and come ready to celebrate with us.
-        </p>
-
-        <div class="mini-wax">D&amp;K</div>
-      </div>
-    </section>
-
-    <!-- 7. TRANSPORTATION -->
-    <section class="transport-section">
-      <div class="transport-paper">
-        <h2 class="section-script-sub" style="font-size: 2.6rem;">Transportation</h2>
-        <p class="body-copy">
-          We want getting to and from the celebration to be as easy as possible.
-        </p>
-        <p class="body-copy">
-          A private bus will depart at <strong>4:00 PM</strong> from Piazza della Repubblica, taking guests directly to Villa Aurelia with plenty of time to settle in before the ceremony.
-        </p>
-        <p class="body-copy">
-          At the end of the evening, return transportation to central Rome will also be provided.
-        </p>
-        <a href="https://maps.google.com/?q=Piazza+della+Repubblica+Rome" target="_blank" class="btn-outline" style="margin-top: 10px;">View Pick-Up Point</a>
-      </div>
-    </section>
-
-    <!-- 8. WHERE TO STAY -->
-    <section class="section-pad">
-      <h2 class="section-script-sub" style="font-size: 2.7rem;">Where to Stay</h2>
-      <p class="body-copy">
-        For those joining us from out of town, we've selected two beautiful places to stay close to Villa Aurelia.
-      </p>
-
-      <div class="hotel-card">
-        <h3 class="hotel-name">Grand Hotel del Gianicolo</h3>
-        <div class="uppercase-track" style="color: var(--gold-dark);">Recommended Stay</div>
-        <p class="serif" style="margin-bottom: 12px;">11 – 13 September 2027</p>
-        <div class="uppercase-track" style="color: var(--gold-dark);">Wedding Guest Rate</div>
-        <p class="serif" style="margin-bottom: 12px;">Code "DELILAH &amp; KIERAN"</p>
-        <p class="body-copy" style="font-size: 0.98rem;">
-          Just moments from the venue, offering an elegant and convenient stay surrounded by the greenery of the Gianicolo.
-        </p>
-        <a href="#" class="btn-outline">Book</a>
-      </div>
-
-      <div class="hotel-card">
-        <h3 class="hotel-name">Donna Camilla Savelli</h3>
-        <div class="uppercase-track" style="color: var(--gold-dark);">Recommended Stay</div>
-        <p class="serif" style="margin-bottom: 12px;">11 – 13 September 2027</p>
-        <div class="uppercase-track" style="color: var(--gold-dark);">Wedding Guest Rate</div>
-        <p class="serif" style="margin-bottom: 12px;">Code "DELILAH &amp; KIERAN"</p>
-        <p class="body-copy" style="font-size: 0.98rem;">
-          A charming historic hotel in Trastevere, combining Roman character with a peaceful and refined atmosphere.
-        </p>
-        <a href="#" class="btn-outline">Book</a>
-      </div>
-    </section>
-
-    <!-- 9. WEDDING GIFT -->
-    <section class="gift-section">
-      <div class="gift-card">
-        <h2 class="section-script-sub" style="font-size: 2.6rem;">Wedding Gift</h2>
-        <p class="serif" style="font-size: 1.25rem; margin: 12px 0; color: var(--text-dark);">
-          Your presence<br>is our greatest gift.
-        </p>
-        <p class="body-copy" style="font-size: 0.98rem;">
-          Should you wish to give a gift, you may do so in cash or by bank transfer:
-        </p>
-        <div class="iban-box">IBAN IT60 X054 2811 1010 0000 0123 456</div>
-        <a href="#" class="btn-outline">View Registry</a>
-      </div>
-    </section>
-
-    <!-- 10. INTERACTIVE RSVP -->
-    <section class="rsvp-section">
-      <h2 class="section-heading" style="color: #fff;">RSVP</h2>
-      <p class="serif" style="font-size: 1.05rem; color: rgba(255,255,255,0.85); line-height: 1.6; margin-top: 10px;">
-        Nothing would make us happier than celebrating this day surrounded by our favourite people. Please let us know whether you'll be able to join us by August 1, 2027.
-      </p>
-
-      <!-- Interactive Envelope -->
-      <div class="rsvp-envelope-box" id="rsvpEnvelope" title="Tap to open RSVP">
-        <div class="rsvp-flap"></div>
-        <div class="rsvp-pocket"></div>
-      </div>
-      <div class="uppercase-track" id="rsvpTapLabel" style="color: rgba(255,255,255,0.75); cursor: pointer;">
-        Tap to Open
-      </div>
-
-      <!-- Collapsible Form -->
-      <form class="rsvp-form" id="rsvpForm">
-        <div class="form-group">
-          <label class="form-label">Your Name</label>
-          <input type="text" class="form-input" placeholder="Your full name" required />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Will you be attending?</label>
-          <div class="radio-stack">
-            <label><input type="radio" name="attending" value="yes" checked /> Joyfully accepts</label>
-            <label><input type="radio" name="attending" value="no" /> Regretfully declines</label>
+              <p class="serif" style="font-style: italic; font-size: 1.15rem; margin: 20px 0 14px; color: var(--text-dark);">
+                12.09.2027
+              </p>
+              <p class="serif" style="font-size: 1.25rem; color: var(--text-dark);">Villa Aurelia</p>
+              <p class="uppercase-track" style="color: var(--text-muted); margin-top: 4px;">Rome, Italy</p>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="form-group">
-          <label class="form-label">Will you be bringing a +1?</label>
-          <div class="radio-stack">
-            <label><input type="radio" name="plusOne" value="yes" /> Yes, with pleasure</label>
-            <label><input type="radio" name="plusOne" value="no" checked /> Just me</label>
+        <!-- PAGE 2: COUNTDOWN & SCRATCH TO REVEAL -->
+        <section class="slide-page slide-countdown">
+          <div>
+            <h2 class="countdown-title">Countdown</h2>
+            <div class="countdown-box">
+              <div class="cd-item">
+                <div class="num" id="cdDays">283</div>
+                <div class="lbl">Days</div>
+              </div>
+              <div class="cd-item">
+                <div class="num" id="cdHours">16</div>
+                <div class="lbl">Hours</div>
+              </div>
+              <div class="cd-item">
+                <div class="num" id="cdMinutes">33</div>
+                <div class="lbl">Minutes</div>
+              </div>
+              <div class="cd-item">
+                <div class="num" id="cdSeconds">37</div>
+                <div class="lbl">Seconds</div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label class="form-label">Children</label>
-          <div class="counter-row">
-            <button type="button" class="circle-btn" id="minusChild">-</button>
-            <span class="serif" id="childCountText" style="font-size: 1.1rem;">No children</span>
-            <button type="button" class="circle-btn" id="plusChild">+</button>
+          <div class="oval-frame">
+            <div class="oval-inner">
+              <img
+                class="couple-photo"
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
+                alt="Couple Portrait"
+              />
+              <canvas id="scratchCanvas"></canvas>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="form-group">
-          <label class="form-label">Dietary Requirements</label>
-          <input type="text" class="form-input" placeholder="Allergies or dietary requirements" />
-        </div>
+        <!-- PAGE 3: LOCATION -->
+        <section class="slide-page" style="text-align: center;">
+          <h2 class="section-heading">Location</h2>
+          <div class="section-script-sub">Villa Aurelia</div>
+          <div class="uppercase-track" style="color: var(--text-muted);">Rome, Italy</div>
 
-        <div class="form-group">
-          <label class="form-label">A Note for the Couple</label>
-          <textarea rows="3" class="form-textarea" placeholder="Leave us a little message, if you'd like."></textarea>
-        </div>
+          <p class="body-copy">
+            Set in one of Rome's most beautiful corners, Villa Aurelia will be the setting for our celebration, surrounded by historic gardens and overlooking the Eternal City.
+          </p>
+          <p class="body-copy">
+            We recommend arriving a little early to settle in and enjoy the surroundings before the celebration begins.
+          </p>
 
-        <button type="submit" class="btn-rsvp-submit">Send RSVP</button>
-      </form>
-    </section>
+          <svg style="width: 100%; max-width: 280px; margin: 16px auto;" viewBox="0 0 360 160">
+            <rect x="60" y="45" width="240" height="90" fill="#f3ede2" stroke="#b5a68e" stroke-width="1.2"/>
+            <rect x="52" y="38" width="256" height="8" fill="#e5dccb" stroke="#b5a68e" stroke-width="1"/>
+            <g fill="#dfd5c3" stroke="#a6967d" stroke-width="0.8">
+              <rect x="80" y="56" width="16" height="24" rx="8"/>
+              <rect x="115" y="56" width="16" height="24" rx="8"/>
+              <rect x="150" y="56" width="16" height="24" rx="8"/>
+              <rect x="194" y="56" width="16" height="24" rx="8"/>
+              <rect x="229" y="56" width="16" height="24" rx="8"/>
+              <rect x="264" y="56" width="16" height="24" rx="8"/>
+              <rect x="80" y="94" width="16" height="26"/>
+              <rect x="115" y="94" width="16" height="26"/>
+              <rect x="170" y="92" width="20" height="43" rx="10"/>
+              <rect x="229" y="94" width="16" height="26"/>
+              <rect x="264" y="94" width="16" height="26"/>
+            </g>
+            <line x1="20" y1="135" x2="340" y2="135" stroke="#b5a68e" stroke-width="1.2"/>
+          </svg>
 
-    <!-- 11. FOOTER -->
-    <footer class="footer-section">
-      <div class="pearl-wax">D&amp;K</div>
-      <p class="serif" style="font-size: 1.2rem; color: var(--text-dark); margin-bottom: 18px;">
-        We can't wait to celebrate with you.
-      </p>
-      <p class="serif" style="font-size: 0.95rem; color: var(--text-muted);">With love,</p>
-      <div class="script" style="font-size: 2.7rem; color: #6b645c; line-height: 1.1; margin: 8px 0;">
-        Delilah <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;">&amp;</span><br>Kieran
+          <div>
+            <a href="https://maps.google.com/?q=Villa+Aurelia+Rome" target="_blank" class="btn-outline">Get Directions</a>
+          </div>
+        </section>
+
+        <!-- PAGE 4: TIMELINE ("THE DAY") -->
+        <section class="slide-page">
+          <div style="text-align: center;">
+            <h2 class="section-script-sub" style="font-size: 2.9rem;">The Day</h2>
+            <p class="serif" style="color: var(--text-muted); font-size: 1rem;">
+              A day to celebrate, from the first hello to the last dance.
+            </p>
+          </div>
+
+          <div class="timeline-list">
+            <div class="tl-item">
+              <div class="tl-time">4:30 PM</div>
+              <div class="tl-event">Welcome</div>
+              <div class="tl-desc">Drinks in the villa gardens.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">5:00 PM</div>
+              <div class="tl-event">Ceremony</div>
+              <div class="tl-desc">We say "I do" at sunset.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">6:00 PM</div>
+              <div class="tl-event">Cocktail Hour</div>
+              <div class="tl-desc">Aperitivo on the terrace.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">8:00 PM</div>
+              <div class="tl-event">Dinner</div>
+              <div class="tl-desc">Dinner under the stars.</div>
+            </div>
+            <div class="tl-item" style="margin-bottom: 0;">
+              <div class="tl-time">10:30 PM</div>
+              <div class="tl-event">Dancing</div>
+              <div class="tl-desc">Dancing until late.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: DRESS CODE & TRANSPORTATION -->
+        <section class="slide-page">
+          <div class="dress-card">
+            <h2 class="section-heading" style="font-size: 1.9rem;">Dress Code</h2>
+            <div class="section-script-sub" style="font-size: 1.8rem;">Formal Attire</div>
+            <p class="body-copy" style="font-size: 0.98rem; margin: 10px 0 0;">
+              We'd love for our guests to embrace the occasion with elegant evening attire.
+            </p>
+            <div class="mini-wax">D&amp;K</div>
+          </div>
+
+          <div class="transport-paper">
+            <h2 class="section-script-sub" style="font-size: 2.2rem;">Transportation</h2>
+            <p class="body-copy" style="font-size: 0.98rem; margin: 10px 0;">
+              A private bus departs at <strong>4:00 PM</strong> from Piazza della Repubblica directly to Villa Aurelia, with return shuttles after the reception.
+            </p>
+            <a href="https://maps.google.com/?q=Piazza+della+Repubblica+Rome" target="_blank" class="btn-outline" style="padding: 10px 22px;">View Pick-Up Point</a>
+          </div>
+        </section>
+
+        <!-- PAGE 6: WHERE TO STAY & GIFT -->
+        <section class="slide-page">
+          <h2 class="section-script-sub" style="font-size: 2.4rem;">Where to Stay</h2>
+          <div class="hotel-card">
+            <h3 class="hotel-name">Grand Hotel del Gianicolo</h3>
+            <p class="serif" style="font-size: 0.95rem; color: var(--text-muted);">Code "DELILAH &amp; KIERAN" · 11–13 Sept 2027</p>
+          </div>
+
+          <div class="hotel-card">
+            <h3 class="hotel-name">Donna Camilla Savelli</h3>
+            <p class="serif" style="font-size: 0.95rem; color: var(--text-muted);">Code "DELILAH &amp; KIERAN" · 11–13 Sept 2027</p>
+          </div>
+
+          <div style="text-align: center; margin-top: 16px; background: var(--cream-card); padding: 18px; border: 1px solid var(--border-soft);">
+            <h3 class="section-script-sub" style="font-size: 2rem;">Wedding Gift</h3>
+            <p class="serif" style="font-size: 0.98rem; color: var(--text-muted);">Your presence is our greatest gift.</p>
+            <div class="iban-box">IBAN IT60 X054 2811 1010 0000 0123 456</div>
+          </div>
+        </section>
+
+        <!-- PAGE 7: INTERACTIVE RSVP -->
+        <section class="slide-page slide-rsvp">
+          <h2 class="section-heading" style="color: #fff;">RSVP</h2>
+          <p class="serif" style="font-size: 1rem; color: rgba(255,255,255,0.85); line-height: 1.5; margin-top: 8px;">
+            Please let us know whether you'll be able to join us by August 1, 2027.
+          </p>
+
+          <div class="rsvp-envelope-box" id="rsvpEnvelope" title="Tap to open RSVP">
+            <div class="rsvp-flap"></div>
+            <div class="rsvp-pocket"></div>
+          </div>
+          <div class="uppercase-track" id="rsvpTapLabel" style="color: rgba(255,255,255,0.75); cursor: pointer;">
+            Tap Envelope to Open
+          </div>
+
+          <form class="rsvp-form" id="rsvpForm">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-input" placeholder="Your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Attendance</label>
+              <div class="radio-stack">
+                <label><input type="radio" name="attending" value="yes" checked /> Joyfully accepts</label>
+                <label><input type="radio" name="attending" value="no" /> Regretfully declines</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Dietary Requirements</label>
+              <input type="text" class="form-input" placeholder="Allergies or dietary notes" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Note for Delilah &amp; Kieran</label>
+              <textarea rows="2" class="form-textarea" placeholder="Leave us a message"></textarea>
+            </div>
+
+            <button type="submit" class="btn-rsvp-submit">Send RSVP</button>
+          </form>
+        </section>
+
       </div>
-      <p class="serif" style="font-style: italic; font-size: 1rem; color: var(--text-muted); margin-top: 10px;">
-        12 September 2027
-      </p>
-    </footer>
+
+      <!-- SWIPE LEFT CUE & DOTS -->
+      <div class="swipe-footer-bar">
+        <div class="swipe-cue" id="swipeCue">&larr; Swipe Left</div>
+        <div class="page-dots" id="pageDots"></div>
+      </div>
+    </div>
 
   </main>
 
   <script>
     /* =========================================
-       1. HERO ENVELOPE & RIBBON INTERACTION
+       1. BACKGROUND MUSIC LIFECYCLE CONTROLLER
        ========================================= */
-    const heroStage = document.getElementById('heroStage');
-    const waxSealBtn = document.getElementById('waxSealBtn');
-    const ribbonLayer = document.getElementById('ribbonLayer');
-    const tapHint = document.getElementById('tapHint');
+    const bgAudio = document.getElementById('bgAudio');
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const iconSoundOn = document.getElementById('iconSoundOn');
+    const iconSoundOff = document.getElementById('iconSoundOff');
 
-    let stageStep = 0;
+    let isInvitationOpened = false;
+    let userManuallyMuted = false;
 
-    waxSealBtn.addEventListener('click', () => {
-      if (stageStep === 0) {
-        heroStage.classList.add('envelope-opened');
-        tapHint.textContent = 'Tap ribbon to untie';
-        stageStep = 1;
+    function playMusic() {
+      if (!isInvitationOpened || userManuallyMuted) return;
+      bgAudio.play().catch(() => {});
+    }
+
+    function pauseMusic() {
+      bgAudio.pause();
+    }
+
+    audioToggleBtn.addEventListener('click', () => {
+      userManuallyMuted = !userManuallyMuted;
+      if (userManuallyMuted) {
+        pauseMusic();
+        iconSoundOn.style.display = 'none';
+        iconSoundOff.style.display = 'block';
+      } else {
+        playMusic();
+        iconSoundOn.style.display = 'block';
+        iconSoundOff.style.display = 'none';
       }
     });
 
-    ribbonLayer.addEventListener('click', () => {
-      if (stageStep === 1) {
-        heroStage.classList.add('ribbon-untied');
-        heroStage.classList.add('unveiled');
-        tapHint.style.display = 'none';
-        stageStep = 2;
+    // Pause music if tab/window is closed, minimized, or hidden; resume when reopened
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        pauseMusic();
+      } else {
+        playMusic();
       }
+    });
+    window.addEventListener('pagehide', pauseMusic);
+    window.addEventListener('blur', pauseMusic);
+    window.addEventListener('focus', playMusic);
+
+    /* =========================================
+       2. ROSE PETAL SHOWER BLAST ENGINE
+       ========================================= */
+    const petalCanvas = document.getElementById('petalCanvas');
+    const pCtx = petalCanvas.getContext('2d');
+    let petals = [];
+    let petalAnimId = null;
+
+    function resizePetalCanvas() {
+      const shell = document.getElementById('appShell');
+      petalCanvas.width = shell.clientWidth;
+      petalCanvas.height = shell.clientHeight;
+    }
+    window.addEventListener('resize', resizePetalCanvas);
+    resizePetalCanvas();
+
+    const petalColors = [
+      '#f7d6dc', // soft blush rose
+      '#eeb7c2', // dusty pink petal
+      '#e396a6', // classic rose
+      '#fbe6ea', // pale pearl rose
+      '#d97b8f'  // deep rose accent
+    ];
+
+    function triggerRosePetalBlast() {
+      petals = [];
+      const cx = petalCanvas.width / 2;
+      const cy = petalCanvas.height * 0.49;
+
+      // 95 petals: 60 explosive burst petals from the wax seal + 35 gentle showering petals
+      for (let i = 0; i < 95; i++) {
+        const isBlast = i < 60;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = isBlast ? (4.5 + Math.random() * 9.5) : (0.5 + Math.random() * 1.5);
+
+        petals.push({
+          x: isBlast ? cx : Math.random() * petalCanvas.width,
+          y: isBlast ? cy : -20 - Math.random() * 260,
+          vx: isBlast ? Math.cos(angle) * speed : (Math.random() - 0.5) * 1.4,
+          vy: isBlast ? Math.sin(angle) * speed - 2.8 : (1.4 + Math.random() * 2.2),
+          gravity: isBlast ? 0.14 : 0.015,
+          drag: isBlast ? 0.95 : 0.995,
+          size: 7 + Math.random() * 9,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.12,
+          swayPhase: Math.random() * Math.PI * 2,
+          color: petalColors[Math.floor(Math.random() * petalColors.length)],
+          alpha: 0.95
+        });
+      }
+
+      if (!petalAnimId) {
+        animatePetals();
+      }
+    }
+
+    function drawSinglePetal(p) {
+      pCtx.save();
+      pCtx.translate(p.x, p.y);
+      pCtx.rotate(p.rotation);
+      pCtx.globalAlpha = Math.max(0, p.alpha);
+
+      pCtx.beginPath();
+      pCtx.moveTo(0, -p.size * 0.6);
+      pCtx.bezierCurveTo(p.size, -p.size, p.size * 1.2, p.size * 0.6, 0, p.size);
+      pCtx.bezierCurveTo(-p.size * 1.2, p.size * 0.6, -p.size, -p.size, 0, -p.size * 0.6);
+      pCtx.fillStyle = p.color;
+      pCtx.fill();
+      pCtx.restore();
+    }
+
+    function animatePetals() {
+      pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.swayPhase += 0.05;
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.65;
+        p.y += p.vy;
+        p.rotation += p.rotSpeed;
+
+        if (p.y > petalCanvas.height - 60) {
+          p.alpha -= 0.025;
+        }
+
+        drawSinglePetal(p);
+
+        if (p.alpha <= 0 || p.y > petalCanvas.height + 30) {
+          petals.splice(i, 1);
+        }
+      }
+
+      if (petals.length > 0) {
+        petalAnimId = requestAnimationFrame(animatePetals);
+      } else {
+        petalAnimId = null;
+        pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+      }
+    }
+
+    /* =========================================
+       3. REALISTIC 3D ENVELOPE FLAP OPENING
+       ========================================= */
+    /* =========================================
+       3. REALISTIC 3D ENVELOPE + VIDEO + 5s NAME REVEAL
+       ========================================= */
+    const envelopeStage = document.getElementById('envelopeStage');
+    const openSealBtn = document.getElementById('openSealBtn');
+    const carouselContainer = document.getElementById('carouselContainer');
+    const cardBgVideo = document.getElementById('cardBgVideo');
+    const heroNames = document.getElementById('heroNames');
+
+    openSealBtn.addEventListener('click', () => {
+      if (isInvitationOpened) return;
+      isInvitationOpened = true;
+
+      // 1. Start looping background audio
+      audioToggleBtn.classList.add('visible');
+      playMusic();
+
+      // 2. Unfold the 4 image flaps in 3D
+      envelopeStage.classList.add('opened');
+      carouselContainer.classList.add('revealed');
+
+      // 3. Play video_1.mp4 behind the card (reset to 0s first)
+      cardBgVideo.currentTime = 0;
+      const vidPromise = cardBgVideo.play();
+      if (vidPromise !== undefined) {
+        vidPromise.catch((err) => {
+          console.warn('Video autoplay fallback:', err);
+        });
+      }
+
+      // 4. Fire the rose petal blast as the seal breaks open
+      setTimeout(() => {
+        triggerRosePetalBlast();
+      }, 180);
+
+      // 5. Reveal the couple's names after 5 seconds (once the ribbon finishes opening)
+      setTimeout(() => {
+        heroNames.classList.add('show-names');
+      }, 5000);
     });
 
     /* =========================================
-       2. LIVE COUNTDOWN TIMER
+       4. SWIPE-LEFT HORIZONTAL CAROUSEL
+       ========================================= */
+    const carouselTrack = document.getElementById('carouselTrack');
+    const slides = Array.from(document.querySelectorAll('.slide-page'));
+    const pageDots = document.getElementById('pageDots');
+    const swipeCue = document.getElementById('swipeCue');
+
+    let currentIndex = 0;
+    let startX = 0;
+    let currentTranslate = 0;
+    let isDragging = false;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('span');
+      dot.className = idx === 0 ? 'dot active' : 'dot';
+      dot.addEventListener('click', () => goToSlide(idx));
+      pageDots.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+      currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+      carouselTrack.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
+      carouselTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      Array.from(pageDots.children).forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+      });
+
+      swipeCue.style.display = currentIndex === slides.length - 1 ? 'none' : 'block';
+    }
+
+    function onDragStart(clientX, target) {
+      if (target && target.id === 'scratchCanvas') return;
+      isDragging = true;
+      startX = clientX;
+      carouselTrack.style.transition = 'none';
+    }
+
+    function onDragMove(clientX) {
+      if (!isDragging) return;
+      const diff = clientX - startX;
+      const width = carouselContainer.clientWidth;
+      const baseOffset = -currentIndex * width;
+      currentTranslate = baseOffset + diff;
+      carouselTrack.style.transform = `translateX(${currentTranslate}px)`;
+    }
+
+    function onDragEnd(clientX) {
+      if (!isDragging) return;
+      isDragging = false;
+      const diff = clientX - startX;
+      const threshold = 50;
+
+      if (diff < -threshold && currentIndex < slides.length - 1) {
+        goToSlide(currentIndex + 1);
+      } else if (diff > threshold && currentIndex > 0) {
+        goToSlide(currentIndex - 1);
+      } else {
+        goToSlide(currentIndex);
+      }
+    }
+
+    carouselContainer.addEventListener('touchstart', (e) => onDragStart(e.touches[0].clientX, e.target), { passive: true });
+    carouselContainer.addEventListener('touchmove', (e) => onDragMove(e.touches[0].clientX), { passive: true });
+    carouselContainer.addEventListener('touchend', (e) => onDragEnd(e.changedTouches[0].clientX));
+
+    carouselContainer.addEventListener('mousedown', (e) => onDragStart(e.clientX, e.target));
+    window.addEventListener('mousemove', (e) => onDragMove(e.clientX));
+    window.addEventListener('mouseup', (e) => onDragEnd(e.clientX));
+
+    /* =========================================
+       5. LIVE COUNTDOWN TIMER
        ========================================= */
     const weddingDate = new Date('September 12, 2027 16:30:00').getTime();
 
     function updateCountdown() {
       const now = new Date().getTime();
       const diff = weddingDate - now;
-
       if (diff <= 0) return;
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      document.getElementById('cdDays').textContent = days;
-      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+      document.getElementById('cdDays').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('cdHours').textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
     }
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
     /* =========================================
-       3. SCRATCH TO REVEAL CANVAS
+       6. SCRATCH TO REVEAL PHOTO
        ========================================= */
     const canvas = document.getElementById('scratchCanvas');
     const ctx = canvas.getContext('2d');
-    let isDrawing = false;
+    let isScratching = false;
 
     function initScratchCard() {
       canvas.width = 200;
-      canvas.height = 270;
-
-      // Pearl-cream scratch foil gradient
+      canvas.height = 265;
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, '#f3ede2');
       grad.addColorStop(0.5, '#e6ddcd');
@@ -1261,7 +1372,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Instruction text on scratch surface
       ctx.fillStyle = '#8b8173';
       ctx.font = 'italic 20px "Cormorant Garamond", serif';
       ctx.textAlign = 'center';
@@ -1286,18 +1396,18 @@
       };
     }
 
-    canvas.addEventListener('mousedown', (e) => { isDrawing = true; const p = getPos(e); scratch(p.x, p.y); });
-    canvas.addEventListener('mousemove', (e) => { if (!isDrawing) return; const p = getPos(e); scratch(p.x, p.y); });
-    window.addEventListener('mouseup', () => { isDrawing = false; });
+    canvas.addEventListener('mousedown', (e) => { isScratching = true; const p = getPos(e); scratch(p.x, p.y); });
+    canvas.addEventListener('mousemove', (e) => { if (!isScratching) return; const p = getPos(e); scratch(p.x, p.y); });
+    window.addEventListener('mouseup', () => { isScratching = false; });
 
-    canvas.addEventListener('touchstart', (e) => { isDrawing = true; const p = getPos(e); scratch(p.x, p.y); }, { passive: true });
-    canvas.addEventListener('touchmove', (e) => { if (!isDrawing) return; const p = getPos(e); scratch(p.x, p.y); }, { passive: true });
-    window.addEventListener('touchend', () => { isDrawing = false; });
+    canvas.addEventListener('touchstart', (e) => { isScratching = true; const p = getPos(e); scratch(p.x, p.y); }, { passive: true });
+    canvas.addEventListener('touchmove', (e) => { if (!isScratching) return; const p = getPos(e); scratch(p.x, p.y); }, { passive: true });
+    window.addEventListener('touchend', () => { isScratching = false; });
 
     initScratchCard();
 
     /* =========================================
-       4. RSVP ENVELOPE & COUNTER
+       7. RSVP ENVELOPE INTERACTION
        ========================================= */
     const rsvpEnvelope = document.getElementById('rsvpEnvelope');
     const rsvpTapLabel = document.getElementById('rsvpTapLabel');
@@ -1312,23 +1422,12 @@
     rsvpEnvelope.addEventListener('click', openRsvp);
     rsvpTapLabel.addEventListener('click', openRsvp);
 
-    let childCount = 0;
-    const childCountText = document.getElementById('childCountText');
-    document.getElementById('plusChild').addEventListener('click', () => {
-      childCount++;
-      childCountText.textContent = childCount === 1 ? '1 child' : `${childCount} children`;
-    });
-    document.getElementById('minusChild').addEventListener('click', () => {
-      if (childCount > 0) childCount--;
-      childCountText.textContent = childCount === 0 ? 'No children' : (childCount === 1 ? '1 child' : `${childCount} children`);
-    });
-
     rsvpForm.addEventListener('submit', (e) => {
       e.preventDefault();
       rsvpForm.innerHTML = `
-        <div style="text-align:center; padding: 24px 0;">
+        <div style="text-align:center; padding: 20px 0;">
           <p class="script" style="font-size: 2.3rem; margin-bottom: 8px;">Thank You!</p>
-          <p class="serif" style="font-size: 1.1rem; opacity: 0.9;">Your RSVP has been received. We cannot wait to celebrate with you.</p>
+          <p class="serif" style="font-size: 1.05rem; opacity: 0.9;">Your RSVP has been received. We cannot wait to celebrate with you.</p>
         </div>
       `;
     });
