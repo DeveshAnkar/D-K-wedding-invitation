@@ -6,7 +6,7 @@
   <title>D &amp; K — Luxury Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -833,6 +833,62 @@
       text-transform: uppercase;
       cursor: pointer;
     }
+
+    /* =========================================
+       STYLISH MARATHI (DEVANAGARI) TYPOGRAPHY
+       ========================================= */
+    .marathi-script {
+      font-family: 'Yatra One', 'Rozha One', serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+
+    .marathi-serif {
+      font-family: 'Tiro Devanagari Marathi', serif;
+      line-height: 1.65;
+    }
+
+    /* Bilingual Subtitle Style (when showing both English & Marathi together) */
+    .bilingual-marathi-sub {
+      font-family: 'Tiro Devanagari Marathi', serif;
+      font-size: 1.05rem;
+      color: var(--gold-dark);
+      margin-top: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Floating Language Toggle Button (Top-Left, symmetric with Audio Button) */
+    .lang-toggle {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 60;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 20px;
+      background: rgba(255, 252, 245, 0.88);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--gold-dark);
+      font-family: 'Tiro Devanagari Marathi', 'Montserrat', serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .lang-toggle.visible {
+      display: flex;
+    }
+
+    .lang-toggle:active {
+      transform: scale(0.95);
+    }
   </style>
 </head>
 <body>
@@ -841,6 +897,11 @@
 
     <!-- BACKGROUND LOOPING AUDIO -->
     <audio id="bgAudio" src="assets/audio/Audio-track.mp3" loop preload="auto"></audio>
+
+    <!-- FLOATING LANGUAGE TOGGLE (ENGLISH / मराठी) -->
+    <button class="lang-toggle" id="langToggleBtn" aria-label="Switch Language">
+      मराठी
+    </button>
 
     <!-- FLOATING MUTE / UNMUTE BUTTON -->
     <button class="audio-toggle" id="audioToggleBtn" aria-label="Toggle Music" title="Mute / Unmute">
@@ -902,19 +963,28 @@
             ></video>
 
             <!-- Names appear after 5 seconds -->
+            <!-- Bilingual English + Stylish Marathi Names -->
             <div class="hero-names" id="heroNames">
-              <p class="serif" style="font-size: 1.05rem; color: var(--text-muted); margin-bottom: 16px;">
-                Together with<br>their families
+              <p class="marathi-serif" style="font-size: 0.95rem; color: var(--gold-dark); margin-bottom: 6px;">
+                ॥ श्री गणेशाय नमः ॥
               </p>
-              <div class="script script-name">Devesh</div>
-              <div class="amp">&amp;</div>
-              <div class="script script-name">Ketaki</div>
+              <p class="serif" data-en="Together with their families" data-mr="आमच्या परिवाराच्या शुभाशीर्वादाने" style="font-size: 1rem; color: var(--text-muted); margin-bottom: 12px;">
+                Together with their families
+              </p>
 
-              <p class="serif" style="font-style: italic; font-size: 1.15rem; margin: 20px 0 14px; color: var(--text-dark);">
-                12.09.2027
+              <!-- English Script + Stylish Marathi Calligraphic Names -->
+              <div class="script script-name" data-en="Delilah" data-mr="देवेश " data-mr-class="marathi-script">Devesh</div>
+              <div class="amp" data-en="&amp;" data-mr="आणि">&amp;</div>
+              <div class="script script-name" data-en="Kieran" data-mr="केतकी " data-mr-class="marathi-script">Ketaki</div>
+
+              <!-- Subtle Permanent Marathi Sub-line so both scripts are always visible -->
+              <div class="bilingual-marathi-sub">चि. देवेश  &nbsp;♥&nbsp; चि. सौ. कां. केतकी </div>
+
+              <p id="weddingDateDisplay" class="serif" data-en="26.01.2027" data-mr="२६ जानेवारी २०२७" style="font-style: italic; font-size: 1.12rem; margin: 16px 0 10px; color: var(--text-dark);">
+                26.01.2027
               </p>
-              <p class="serif" style="font-size: 1.25rem; color: var(--text-dark);">Villa Aurelia</p>
-              <p class="uppercase-track" style="color: var(--text-muted); margin-top: 4px;">Rome, Italy</p>
+              <p class="serif" data-en="Villa Aurelia" data-mr="व्हिला ऑरेलिया" style="font-size: 1.2rem; color: var(--text-dark);">Villa Aurelia</p>
+              <p class="uppercase-track" data-en="Rome, Italy" data-mr="रोम, इटली" style="color: var(--text-muted); margin-top: 4px;">Rome, Italy</p>
             </div>
           </div>
         </section>
@@ -922,23 +992,23 @@
         <!-- PAGE 2: COUNTDOWN & SCRATCH TO REVEAL -->
         <section class="slide-page slide-countdown">
           <div>
-            <h2 class="countdown-title">Countdown</h2>
+            <h2 class="countdown-title" data-en="Countdown" data-mr="काउंटडाउन">Countdown</h2>
             <div class="countdown-box">
               <div class="cd-item">
-                <div class="num" id="cdDays">283</div>
-                <div class="lbl">Days</div>
+                <div class="num" id="cdDays">--</div>
+                <div class="lbl" data-en="Days" data-mr="दिवस">Days</div>
               </div>
               <div class="cd-item">
-                <div class="num" id="cdHours">16</div>
-                <div class="lbl">Hours</div>
+                <div class="num" id="cdHours">--</div>
+                <div class="lbl" data-en="Hours" data-mr="तास">Hours</div>
               </div>
               <div class="cd-item">
-                <div class="num" id="cdMinutes">33</div>
-                <div class="lbl">Minutes</div>
+                <div class="num" id="cdMinutes">--</div>
+                <div class="lbl" data-en="Minutes" data-mr="मिनिटे">Minutes</div>
               </div>
               <div class="cd-item">
-                <div class="num" id="cdSeconds">37</div>
-                <div class="lbl">Seconds</div>
+                <div class="num" id="cdSeconds">--</div>
+                <div class="lbl" data-en="Seconds" data-mr="सेकंद">Seconds</div>
               </div>
             </div>
           </div>
@@ -1315,6 +1385,9 @@
       audioToggleBtn.classList.add('visible');
       playMusic();
 
+      audioToggleBtn.classList.add('visible');
+      document.getElementById('langToggleBtn').classList.add('visible');
+
       // 2. Unfold the 4 image flaps in 3D
       envelopeStage.classList.add('opened');
       carouselContainer.classList.add('revealed');
@@ -1348,6 +1421,9 @@
       stopRedRosePetalShower();
       pauseMusic();
       audioToggleBtn.classList.remove('visible');
+
+      audioToggleBtn.classList.remove('visible');
+      document.getElementById('langToggleBtn').classList.remove('visible');
 
       // 2. Close the 3D envelope flaps back to the front cover image
       envelopeStage.classList.remove('opened');
@@ -1452,20 +1528,50 @@
     window.addEventListener('mouseup', (e) => onDragEnd(e.clientX));
 
     /* =========================================
-       5. LIVE COUNTDOWN TIMER
+       5. LIVE COUNTDOWN TIMER (READS FROM data-en)
        ========================================= */
-    const weddingDate = new Date('September 12, 2027 16:30:00').getTime();
+    let currentLang = 'en';
+
+    function getWeddingTimestampFromDataEn() {
+      const dateEl = document.getElementById('weddingDateDisplay');
+      const rawEnDate = dateEl ? dateEl.getAttribute('data-en').trim() : '26.01.2027';
+
+      // Parses DD.MM.YYYY (e.g. "26.01.2027" -> Jan 26, 2027 at 08:45 AM)
+      const parts = rawEnDate.split(/[.\-\/]/);
+      if (parts.length === 3) {
+        const day = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10) - 1;
+        const year = parseInt(parts[2], 10);
+        return new Date(year, month, day, 8, 45, 0).getTime();
+      }
+
+      const parsed = Date.parse(rawEnDate);
+      return isNaN(parsed) ? new Date('January 26, 2027 08:45:00').getTime() : parsed;
+    }
+
+    function toMarathiDigits(str) {
+      const mrDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+      return String(str).replace(/\d/g, (d) => mrDigits[d]);
+    }
 
     function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = weddingDate - now;
-      if (diff <= 0) return;
+      const targetTime = getWeddingTimestampFromDataEn();
+      const now = Date.now();
+      const diff = Math.max(0, targetTime - now);
 
-      document.getElementById('cdDays').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
-      document.getElementById('cdHours').textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
-      document.getElementById('cdMinutes').textContent = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
-      document.getElementById('cdSeconds').textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+      const days = String(Math.floor(diff / (1000 * 60 * 60 * 24)));
+      const hours = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      const minutes = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      const seconds = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+
+      const isMarathi = currentLang === 'mr';
+
+      document.getElementById('cdDays').textContent = isMarathi ? toMarathiDigits(days) : days;
+      document.getElementById('cdHours').textContent = isMarathi ? toMarathiDigits(hours) : hours;
+      document.getElementById('cdMinutes').textContent = isMarathi ? toMarathiDigits(minutes) : minutes;
+      document.getElementById('cdSeconds').textContent = isMarathi ? toMarathiDigits(seconds) : seconds;
     }
+
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
@@ -1544,6 +1650,37 @@
           <p class="serif" style="font-size: 1.05rem; opacity: 0.9;">Your RSVP has been received. We cannot wait to celebrate with you.</p>
         </div>
       `;
+    });
+
+    /* =========================================
+       8. BILINGUAL ENGLISH / MARATHI SWITCHER
+       ========================================= */
+    const langToggleBtn = document.getElementById('langToggleBtn');
+
+    langToggleBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'mr' : 'en';
+      langToggleBtn.textContent = currentLang === 'en' ? 'मराठी' : 'English';
+
+      document.querySelectorAll('[data-en][data-mr]').forEach((el) => {
+        el.innerHTML = el.getAttribute(`data-${currentLang}`);
+
+        if (el.dataset.mrClass) {
+          if (currentLang === 'mr') {
+            el.classList.remove('script');
+            el.classList.add(el.dataset.mrClass);
+            el.style.fontSize = '2.7rem';
+          } else {
+            el.classList.remove(el.dataset.mrClass);
+            el.classList.add('script');
+            el.style.fontSize = '';
+          }
+        } else {
+          el.classList.toggle('marathi-serif', currentLang === 'mr');
+        }
+      });
+
+      // Immediately refresh countdown digits in English or Marathi numerals
+      updateCountdown();
     });
   </script>
 </body>
