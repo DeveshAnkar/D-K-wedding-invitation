@@ -71,6 +71,10 @@
       height: 100dvh;
       max-height: 100dvh;
       background-color: var(--cream-bg);
+      background-image: url('assets/images/pearl-background.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
       position: relative;
       overflow: hidden;
@@ -576,13 +580,16 @@
       line-height: 1.2;
     }
 
+    /* Rich royal bronze/maroon contrast + subtle glow so script subheadings stand out over pearl */
     .section-script-sub {
       font-family: 'Great Vibes', 'Yatra One', cursive;
-      font-size: 2.2rem;
-      color: var(--gold-dark);
-      line-height: 1.15;
+      font-size: 2.25rem;
+      color: #6b4e1e;
+      font-weight: 600;
+      line-height: 1.2;
       text-align: center;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      text-shadow: 0 1px 10px rgba(255, 253, 248, 0.95), 0 0 2px rgba(255, 255, 255, 0.9);
     }
 
     .body-copy {
@@ -594,13 +601,15 @@
       text-align: center;
     }
 
+    /* Make cards slightly frosted so text stays crisp while pearl luster shines around & behind them */
     .luxury-card {
-      background: linear-gradient(180deg, #fcfaf6 0%, #f4ede1 100%);
+      background: rgba(252, 250, 246, 0.82);
+      backdrop-filter: blur(6px);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 18px 16px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(156, 130, 82, 0.08);
+      box-shadow: 0 8px 20px rgba(156, 130, 82, 0.1);
     }
 
     .badge-pill {
@@ -634,8 +643,9 @@
     /* =========================================
        SLIDE 2: COUNTDOWN & SCRATCH REVEAL
        ========================================= */
+    /* Make Page 2 (Countdown + Scratch) show the pearl background */
     .slide-countdown {
-      background: linear-gradient(180deg, #97acb5 0%, #c6d2d6 50%, #f4efe6 50%, #efe8dc 100%);
+      background: linear-gradient(180deg, rgba(151, 172, 181, 0.72) 0%, rgba(198, 210, 214, 0.45) 48%, rgba(255, 253, 249, 0.15) 100%);
       text-align: center;
       justify-content: space-between;
       padding-top: 64px;
@@ -713,26 +723,32 @@
     /* =========================================
        SLIDE 4: TIMELINE ("THE DAY / मुहूर्त")
        ========================================= */
+    /* Frosted card container around the timeline so all Panchang & event text stays crisp */
     .timeline-list {
       position: relative;
-      max-width: 310px;
-      margin: 14px auto 0;
-      padding-left: 24px;
+      max-width: 340px;
+      margin: 12px auto 0;
+      padding: 18px 18px 14px 36px;
+      background: rgba(252, 250, 246, 0.84);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(156, 130, 82, 0.1);
     }
 
     .timeline-list::before {
       content: '';
       position: absolute;
-      left: 5px;
-      top: 8px;
-      bottom: 12px;
-      width: 1px;
-      background: rgba(156, 130, 82, 0.5);
+      left: 17px;
+      top: 24px;
+      bottom: 24px;
+      width: 1.5px;
+      background: rgba(122, 88, 34, 0.55);
     }
 
     .tl-item {
       position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-align: left;
     }
 
@@ -744,30 +760,31 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--gold-champagne);
-      box-shadow: 0 0 0 3px var(--cream-bg);
+      background: #7a1c24;
+      box-shadow: 0 0 0 3px #fcfaf6;
     }
 
     .tl-time {
       font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
       font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text-dark);
+      font-weight: 700;
+      color: #2c2620;
     }
 
     .tl-event {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gold-dark);
+      color: #7a1c24;
       margin: 2px 0;
     }
 
     .tl-desc {
       font-family: 'Cormorant Garamond', 'Tiro Devanagari Marathi', serif;
       font-size: 0.96rem;
-      color: var(--text-muted);
+      font-weight: 500;
+      color: #463f38;
       line-height: 1.45;
     }
 
@@ -793,8 +810,10 @@
     /* =========================================
        SLIDE 8: INTERACTIVE RSVP
        ========================================= */
+    /* Make Page 8 (RSVP) a translucent deep-navy glass tint over the pearl texture */
     .slide-rsvp {
-      background-color: var(--deep-navy);
+      background-color: rgba(45, 65, 84, 0.84);
+      backdrop-filter: blur(4px);
       color: #ffffff;
       text-align: center;
       padding-top: 64px;
@@ -1491,7 +1510,7 @@
         } else {
           stopAutoSwipeTimer();
         }
-      }, 15000);
+      }, 10000);
     }
 
     function stopAutoSwipeTimer() {
