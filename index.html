@@ -31,7 +31,8 @@
 
     html, body {
       width: 100%;
-      height: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
       background-color: #1f1d1a;
       font-family: 'Montserrat', 'Noto Serif Devanagari', sans-serif;
       color: var(--text-dark);
@@ -41,16 +42,24 @@
       overflow: hidden;
     }
 
-    /* Mobile App Viewport */
+    /* Mobile App Viewport - Fits 100% of mobile screen without clipping */
     .app-shell {
       width: 100%;
       max-width: 430px;
-      height: 100vh;
-      max-height: 860px;
+      height: 100dvh;
+      max-height: 100dvh;
       background-color: var(--cream-bg);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
       position: relative;
       overflow: hidden;
+    }
+
+    @media (min-width: 500px) {
+      .app-shell {
+        height: 92dvh;
+        max-height: 860px;
+        border-radius: 18px;
+      }
     }
 
     .serif { font-family: 'Cormorant Garamond', 'Tiro Devanagari Marathi', serif; }
@@ -375,7 +384,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      padding: 64px 22px 68px;
+      padding: calc(58px + env(safe-area-inset-top)) 18px calc(74px + env(safe-area-inset-bottom));
       scrollbar-width: none;
     }
     .slide-page::-webkit-scrollbar {
@@ -389,58 +398,65 @@
     /* Faint Swipe Gesture & Page Dots */
     .swipe-footer-bar {
       position: absolute;
-      bottom: 12px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
       left: 0;
       right: 0;
       z-index: 25;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       pointer-events: none;
     }
 
+    /* Larger, clearly visible Swipe Gesture Pill & Icon */
     .swipe-gesture-hint {
       position: relative;
-      width: 54px;
-      height: 20px;
+      width: 82px;
+      height: 30px;
+      border-radius: 20px;
+      background: rgba(255, 252, 245, 0.78);
+      border: 1px solid rgba(156, 130, 82, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.42;
+      opacity: 0.88;
+      transition: opacity 0.3s ease;
     }
 
     .swipe-gesture-hint::before {
       content: '';
       position: absolute;
-      width: 38px;
-      height: 1.5px;
+      width: 52px;
+      height: 2px;
       border-radius: 2px;
       background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
-      opacity: 0.55;
+      opacity: 0.7;
     }
 
     .swipe-gesture-icon {
-      width: 17px;
-      height: 17px;
+      width: 24px;
+      height: 24px;
       color: var(--gold-dark);
-      animation: swipeGestureSlide 2.2s infinite ease-in-out;
+      animation: swipeGestureSlide 2s infinite ease-in-out;
     }
 
     @keyframes swipeGestureSlide {
-      0%   { transform: translateX(10px); opacity: 0.25; }
-      45%  { opacity: 0.9; }
-      100% { transform: translateX(-10px); opacity: 0.25; }
+      0%   { transform: translateX(15px); opacity: 0.45; }
+      45%  { opacity: 1; }
+      100% { transform: translateX(-15px); opacity: 0.45; }
     }
 
     .swipe-gesture-hint.reverse .swipe-gesture-icon {
-      animation: swipeGestureReverse 2.2s infinite ease-in-out;
+      animation: swipeGestureReverse 2s infinite ease-in-out;
     }
 
     @keyframes swipeGestureReverse {
-      0%   { transform: translateX(-10px); opacity: 0.25; }
-      45%  { opacity: 0.9; }
-      100% { transform: translateX(10px); opacity: 0.25; }
+      0%   { transform: translateX(-15px); opacity: 0.45; }
+      45%  { opacity: 1; }
+      100% { transform: translateX(15px); opacity: 0.45; }
     }
 
     .page-dots {
@@ -739,16 +755,18 @@
     .parivar-cols {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
       font-family: 'Tiro Devanagari Marathi', 'Cormorant Garamond', serif;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       line-height: 1.55;
       color: var(--text-dark);
       margin: 10px 0;
     }
 
-    .parivar-cols .left-col { text-align: left; }
-    .parivar-cols .right-col { text-align: right; }
+    .parivar-cols .left-col,
+    .parivar-cols .right-col {
+      text-align: left;
+    }
 
     /* =========================================
        SLIDE 8: INTERACTIVE RSVP
@@ -1437,6 +1455,29 @@
     const heroNames = document.getElementById('heroNames');
     const langToggleBtn = document.getElementById('langToggleBtn');
     let nameRevealTimer = null;
+    let autoSwipeTimer = null;
+
+    function startAutoSwipeTimer() {
+      stopAutoSwipeTimer();
+      if (!isInvitationOpened) return;
+
+      // Auto-advance every 6 seconds until reaching the final RSVP slide
+      autoSwipeTimer = setInterval(() => {
+        if (!isInvitationOpened || isDragging || isScratching) return;
+        if (currentIndex < slides.length - 1) {
+          goToSlide(currentIndex + 1);
+        } else {
+          stopAutoSwipeTimer();
+        }
+      }, 15000);
+    }
+
+    function stopAutoSwipeTimer() {
+      if (autoSwipeTimer) {
+        clearInterval(autoSwipeTimer);
+        autoSwipeTimer = null;
+      }
+    }
 
     openSealBtn.addEventListener('click', () => {
       if (isInvitationOpened) return;
@@ -1465,7 +1506,32 @@
       nameRevealTimer = setTimeout(() => {
         heroNames.classList.add('show-names');
       }, 5000);
+
+      // Start 6-second auto-swipe across screens
+      startAutoSwipeTimer();
     });
+
+    function closeAndResetInvitation() {
+      if (!isInvitationOpened) return;
+      isInvitationOpened = false;
+
+      stopAutoSwipeTimer();
+      stopRedRosePetalShower();
+      pauseMusic();
+      audioToggleBtn.classList.remove('visible');
+      langToggleBtn.classList.remove('visible');
+
+      envelopeStage.classList.remove('opened');
+      carouselContainer.classList.remove('revealed');
+
+      clearTimeout(nameRevealTimer);
+      setTimeout(() => {
+        cardBgVideo.pause();
+        cardBgVideo.currentTime = 0;
+        heroNames.classList.remove('show-names');
+        goToSlide(0);
+      }, 650);
+    }
 
     function closeAndResetInvitation() {
       if (!isInvitationOpened) return;
@@ -1504,7 +1570,10 @@
     slides.forEach((_, idx) => {
       const dot = document.createElement('span');
       dot.className = idx === 0 ? 'dot active' : 'dot';
-      dot.addEventListener('click', () => goToSlide(idx));
+      dot.addEventListener('click', () => {
+        goToSlide(idx);
+        startAutoSwipeTimer();
+      });
       pageDots.appendChild(dot);
     });
 
@@ -1525,6 +1594,7 @@
     }
 
     function onDragStart(clientX, target) {
+      stopAutoSwipeTimer(); // Pause auto-swipe while user touches/scratches
       if (target && target.id === 'scratchCanvas') return;
       isDragging = true;
       startX = clientX;
@@ -1541,7 +1611,10 @@
     }
 
     function onDragEnd(clientX) {
-      if (!isDragging) return;
+      if (!isDragging) {
+        if (isInvitationOpened) startAutoSwipeTimer();
+        return;
+      }
       isDragging = false;
       const diff = clientX - startX;
       const threshold = 55;
@@ -1552,14 +1625,17 @@
         } else {
           goToSlide(currentIndex);
         }
+        startAutoSwipeTimer();
       } else if (diff > threshold) {
         if (currentIndex > 0) {
           goToSlide(currentIndex - 1);
+          startAutoSwipeTimer();
         } else {
           closeAndResetInvitation();
         }
       } else {
         goToSlide(currentIndex);
+        startAutoSwipeTimer();
       }
     }
 
