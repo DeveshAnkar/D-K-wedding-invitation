@@ -917,6 +917,47 @@
       text-transform: uppercase;
       cursor: pointer;
     }
+
+
+    /* =========================================
+       ROTATING GOLDEN CHAKRA LAYER
+       (Above pearl-background.png, Below text & cards)
+       ========================================= */
+    .divine-chakra-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .divine-chakra-img {
+      width: 480px;
+      height: 480px;
+      max-width: none;
+      max-height: none;
+      flex-shrink: 0;
+      object-fit: contain;
+      opacity: 0.42;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.35));
+      animation: chakraLoopSpin 50s linear infinite;
+      will-change: transform;
+      user-select: none;
+    }
+
+    @keyframes chakraLoopSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Keep all slides, cards, and text above the rotating Chakra */
+    .carousel-container {
+      z-index: 2;
+    }
+
   </style>
 </head>
 <body>
@@ -964,6 +1005,15 @@
       </button>
       <div class="cover-tap-hint">Tap D&amp;K Seal to Open</div>
     </section>
+
+    <!-- ROTATING GOLDEN CHAKRA (ABOVE PEARL BG, BELOW TEXT & CARDS) -->
+    <div class="divine-chakra-layer" aria-hidden="true">
+      <img
+        src="assets/images/chakra.png"
+        alt=""
+        class="divine-chakra-img"
+      />
+    </div>
 
     <!-- ===================================================
          STAGE 2: SWIPE-LEFT HORIZONTAL PAGE DECK
@@ -1270,28 +1320,43 @@
             Tap Envelope to Open
           </div>
 
-          <form class="rsvp-form" id="rsvpForm">
+          <!-- Hidden iframe so Google Form submits silently without leaving your invitation -->
+          <iframe name="hiddenGformTarget" id="hiddenGformTarget" style="display:none;"></iframe>
+
+          <form
+            class="rsvp-form"
+            id="rsvpForm"
+            action="https://docs.google.com/forms/d/e/1FAIpQLSfTTDZWnAL6Rb5cfOntpYSdd8wj3xuOIaIBKK23b5MMJ-MWgQ/formResponse"
+            method="POST"
+            target="hiddenGformTarget"
+          >
             <div class="form-group">
               <label class="form-label" data-en="Your Full Name" data-mr="आपले पूर्ण नाव">Your Full Name</label>
-              <input type="text" class="form-input" placeholder="Your full name / आपले नाव" required />
+              <input type="text" name="entry.877086558" class="form-input" placeholder="Your full name / आपले नाव" required />
             </div>
 
             <div class="form-group">
               <label class="form-label" data-en="Attendance" data-mr="उपस्थिती">Attendance</label>
               <div class="radio-stack">
-                <label><input type="radio" name="attending" value="yes" checked /> <span data-en="Joyfully accepts" data-mr="आनंदाने उपस्थित राहू">Joyfully accepts</span></label>
-                <label><input type="radio" name="attending" value="no" /> <span data-en="Blessings from afar" data-mr="शुभाशीर्वाद पाठवत आहोत">Blessings from afar</span></label>
+                <label>
+                  <input type="radio" name="entry.1498135098" value="Joyfully accepts" checked />
+                  <span data-en="Joyfully accepts" data-mr="आनंदाने उपस्थित राहू">Joyfully accepts</span>
+                </label>
+                <label>
+                  <input type="radio" name="entry.1498135098" value="Blessings from afar" />
+                  <span data-en="Blessings from afar" data-mr="शुभाशीर्वाद पाठवत आहोत">Blessings from afar</span>
+                </label>
               </div>
             </div>
 
             <div class="form-group">
               <label class="form-label" data-en="Number of Guests" data-mr="कुटुंबातील सदस्य संख्या">Number of Guests</label>
-              <input type="text" class="form-input" placeholder="e.g., 4 guests / ४ सदस्य" />
+              <input type="text" name="entry.1424661284" class="form-input" placeholder="e.g., 4 guests / ४ सदस्य" />
             </div>
 
             <div class="form-group">
               <label class="form-label" data-en="Blessings for Devesh &amp; Ketaki" data-mr="देवेश व केतकीसाठी शुभाशीर्वाद">Blessings for Devesh &amp; Ketaki</label>
-              <textarea rows="2" class="form-textarea" placeholder="Write your wishes / शुभेच्छा लिहा"></textarea>
+              <textarea rows="2" name="entry.790391114" class="form-textarea" placeholder="Write your wishes / शुभेच्छा लिहा"></textarea>
             </div>
 
             <button type="submit" class="btn-rsvp-submit" data-en="Send Blessings &amp; RSVP" data-mr="शुभेच्छा व नोंदणी पाठवा">Send Blessings &amp; RSVP</button>
@@ -1574,27 +1639,6 @@
       }, 650);
     }
 
-    function closeAndResetInvitation() {
-      if (!isInvitationOpened) return;
-      isInvitationOpened = false;
-
-      stopRedRosePetalShower();
-      pauseMusic();
-      audioToggleBtn.classList.remove('visible');
-      langToggleBtn.classList.remove('visible');
-
-      envelopeStage.classList.remove('opened');
-      carouselContainer.classList.remove('revealed');
-
-      clearTimeout(nameRevealTimer);
-      setTimeout(() => {
-        cardBgVideo.pause();
-        cardBgVideo.currentTime = 0;
-        heroNames.classList.remove('show-names');
-        goToSlide(0);
-      }, 650);
-    }
-
     /* =========================================
        4. SWIPE-LEFT HORIZONTAL CAROUSEL
        ========================================= */
@@ -1837,14 +1881,26 @@
     rsvpEnvelope.addEventListener('click', openRsvp);
     rsvpTapLabel.addEventListener('click', openRsvp);
 
-    rsvpForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      rsvpForm.innerHTML = `
-        <div style="text-align:center; padding: 20px 0;">
-          <p class="script" style="font-size: 2.3rem; margin-bottom: 8px;">Thank You!</p>
-          <p class="serif" style="font-size: 1.05rem; opacity: 0.95;">आपल्या शुभेच्छा व नोंदणी प्राप्त झाली आहे. देवेश व केतकीच्या विवाह सोहळ्यात आपले सहर्ष स्वागत आहे!</p>
-        </div>
-      `;
+    let rsvpSubmitted = false;
+    const hiddenGformTarget = document.getElementById('hiddenGformTarget');
+
+    rsvpForm.addEventListener('submit', () => {
+      rsvpSubmitted = true;
+      const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.textContent = currentLang === 'mr' ? 'पाठवत आहे...' : 'Sending...';
+        submitBtn.disabled = true;
+      }
+
+      // Show confirmation message once Google Form receives the POST
+      setTimeout(() => {
+        rsvpForm.innerHTML = `
+          <div style="text-align:center; padding: 20px 0;">
+            <p class="script" style="font-size: 2.3rem; margin-bottom: 8px;">Thank You!</p>
+            <p class="serif" style="font-size: 1.05rem; opacity: 0.95;">आपल्या शुभेच्छा व नोंदणी प्राप्त झाली आहे. देवेश व केतकीच्या विवाह सोहळ्यात आपले सहर्ष स्वागत आहे!</p>
+          </div>
+        `;
+      }, 700);
     });
 
     /* =========================================
